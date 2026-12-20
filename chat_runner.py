@@ -7,6 +7,7 @@ from typing import Dict, Any
 from src.document_loader import DocumentLoader
 from src.rag_pipeline import RAGPipeline
 from src.tool_registry import ToolRegistry
+from src.llm_client import LLMClient
 
 class ChatRunner:
     """
@@ -27,6 +28,7 @@ class ChatRunner:
         top_k = retrieval_cfg.get("top_k", 5)
         self.rag = RAGPipeline(self.chunks, top_k=top_k)
         self.tools = ToolRegistry(self.data_folder)
+        self.llm = LLMClient()
 
     def _infer_data_folder(self) -> str:
         saved_folder = self.agent_def.get("data_folder", "")
@@ -182,12 +184,42 @@ class ChatRunner:
         if tool_results:
             body_text += "\n\n**Verified Catalog Lookups:**\n" + "\n".join(f"- {tr}" for tr in tool_results)
 
+        # Optional live Gemini synthesis with automatic primary -> fallback1 -> fallback2 failover
+        if self.llm.has_live_gemini_key():
+            ctx_chunks = "\n\n---\n\n".join(
+                f"[Source: {r.get('source', 'document')}]\n{self._clean_text(r.get('content', ''))[:1200]}"
+                for r in retrieved[:4]
+            )
+            if tool_results:
+                ctx_chunks += "\n\n[Verified Tool Results]\n" + "\n".join(tool_results)
+            synth_prompt = (
+                f"User Question: {user_query}\n\n"
+                f"Retrieved Verified Context:\n{ctx_chunks}\n\n"
+                "Answer concisely and accurately using ONLY the context above. "
+                "If the context does not answer the question, refuse politely."
+            )
+            llm_reply = self.llm.generate(
+                synth_prompt,
+                system_prompt=self.agent_def.get("system_prompt", ""),
+                temperature=0.2,
+            )
+            if self.llm.last_used_provider != "offline_fallback" and llm_reply.strip():
+                answer_text = f"{llm_reply.strip()}\n\n---\n**Sources Cited:**\n" + "\n".join(f"- {c}" for c in citations)
+                return {
+                    "answer": answer_text,
+                    "citations": citations,
+                    "refused": False,
+                    "confidence": "high",
+                    "provider": self.llm.last_used_provider,
+                }
+
         answer_text = f"**Key Policy Summary:**\n\n{body_text}\n\n---\n**Sources Cited:**\n" + "\n".join(f"- {c}" for c in citations)
         return {
             "answer": answer_text,
             "citations": citations,
             "refused": False,
-            "confidence": "high"
+            "confidence": "high",
+            "provider": self.llm.last_used_provider,
         }
 
     def interactive_cli(self):
