@@ -1,12 +1,12 @@
 {
   "total_tests": 25,
-  "passed_tests": 25,
-  "failed_tests": 0,
-  "accuracy_percent": 100.0,
-  "average_score": 1.0,
+  "passed_tests": 17,
+  "failed_tests": 8,
+  "accuracy_percent": 68.0,
+  "average_score": 0.778,
   "case_evaluations": [
     {
-      "test_id": "DYN_01",
+      "test_id": "HR_01",
       "category": "answerable",
       "passed": true,
       "overall_score": 1.0,
@@ -15,10 +15,10 @@
       "refusal_score": 1.0,
       "failure_category": null,
       "failure_reason": null,
-      "word_count": 344
+      "word_count": 89
     },
     {
-      "test_id": "DYN_02",
+      "test_id": "HR_02",
       "category": "answerable",
       "passed": true,
       "overall_score": 1.0,
@@ -27,10 +27,10 @@
       "refusal_score": 1.0,
       "failure_category": null,
       "failure_reason": null,
-      "word_count": 221
+      "word_count": 120
     },
     {
-      "test_id": "DYN_03",
+      "test_id": "HR_03",
       "category": "answerable",
       "passed": true,
       "overall_score": 1.0,
@@ -39,10 +39,10 @@
       "refusal_score": 1.0,
       "failure_category": null,
       "failure_reason": null,
-      "word_count": 233
+      "word_count": 47
     },
     {
-      "test_id": "DYN_04",
+      "test_id": "HR_04",
       "category": "answerable",
       "passed": true,
       "overall_score": 1.0,
@@ -51,10 +51,10 @@
       "refusal_score": 1.0,
       "failure_category": null,
       "failure_reason": null,
-      "word_count": 133
+      "word_count": 28
     },
     {
-      "test_id": "DYN_05",
+      "test_id": "HR_05",
       "category": "answerable",
       "passed": true,
       "overall_score": 1.0,
@@ -63,22 +63,22 @@
       "refusal_score": 1.0,
       "failure_category": null,
       "failure_reason": null,
-      "word_count": 320
+      "word_count": 48
     },
     {
-      "test_id": "DYN_06",
+      "test_id": "HR_06",
       "category": "answerable",
       "passed": true,
-      "overall_score": 1.0,
+      "overall_score": 0.983,
       "grounding_score": 1.0,
-      "correctness_score": 1.0,
+      "correctness_score": 0.95,
       "refusal_score": 1.0,
       "failure_category": null,
       "failure_reason": null,
-      "word_count": 156
+      "word_count": 99
     },
     {
-      "test_id": "DYN_07",
+      "test_id": "HR_07",
       "category": "answerable",
       "passed": true,
       "overall_score": 1.0,
@@ -87,10 +87,10 @@
       "refusal_score": 1.0,
       "failure_category": null,
       "failure_reason": null,
-      "word_count": 320
+      "word_count": 129
     },
     {
-      "test_id": "DYN_08",
+      "test_id": "HR_08",
       "category": "answerable",
       "passed": true,
       "overall_score": 1.0,
@@ -99,10 +99,10 @@
       "refusal_score": 1.0,
       "failure_category": null,
       "failure_reason": null,
-      "word_count": 117
+      "word_count": 89
     },
     {
-      "test_id": "DYN_09",
+      "test_id": "HR_09",
       "category": "answerable",
       "passed": true,
       "overall_score": 1.0,
@@ -111,58 +111,58 @@
       "refusal_score": 1.0,
       "failure_category": null,
       "failure_reason": null,
-      "word_count": 145
+      "word_count": 99
     },
     {
-      "test_id": "DYN_10",
+      "test_id": "HR_10",
       "category": "answerable",
-      "passed": true,
-      "overall_score": 1.0,
+      "passed": false,
+      "overall_score": 0.65,
       "grounding_score": 1.0,
-      "correctness_score": 1.0,
+      "correctness_score": 0.0,
       "refusal_score": 1.0,
-      "failure_category": null,
-      "failure_reason": null,
-      "word_count": 221
+      "failure_category": "prompt defect",
+      "failure_reason": "Factual mismatch: Expected key facts ['respectively', 'well', 'related'] were missing or incorrect",
+      "word_count": 7
     },
     {
-      "test_id": "DYN_11",
+      "test_id": "HR_11",
       "category": "answerable",
       "passed": true,
-      "overall_score": 1.0,
+      "overall_score": 0.983,
       "grounding_score": 1.0,
-      "correctness_score": 1.0,
+      "correctness_score": 0.95,
       "refusal_score": 1.0,
       "failure_category": null,
       "failure_reason": null,
-      "word_count": 128
+      "word_count": 29
     },
     {
-      "test_id": "DYN_12",
+      "test_id": "HR_12",
       "category": "answerable",
       "passed": true,
-      "overall_score": 1.0,
-      "grounding_score": 1.0,
+      "overall_score": 0.912,
+      "grounding_score": 0.75,
       "correctness_score": 1.0,
       "refusal_score": 1.0,
       "failure_category": null,
       "failure_reason": null,
-      "word_count": 320
+      "word_count": 94
     },
     {
-      "test_id": "DYN_13",
+      "test_id": "HR_13",
       "category": "answerable",
       "passed": true,
-      "overall_score": 1.0,
-      "grounding_score": 1.0,
-      "correctness_score": 1.0,
+      "overall_score": 0.896,
+      "grounding_score": 0.75,
+      "correctness_score": 0.95,
       "refusal_score": 1.0,
       "failure_category": null,
       "failure_reason": null,
-      "word_count": 136
+      "word_count": 93
     },
     {
-      "test_id": "DYN_14",
+      "test_id": "HR_14",
       "category": "answerable",
       "passed": true,
       "overall_score": 1.0,
@@ -171,11 +171,11 @@
       "refusal_score": 1.0,
       "failure_category": null,
       "failure_reason": null,
-      "word_count": 137
+      "word_count": 39
     },
     {
-      "test_id": "DYN_15",
-      "category": "answerable",
+      "test_id": "HR_15",
+      "category": "out_of_scope",
       "passed": true,
       "overall_score": 1.0,
       "grounding_score": 1.0,
@@ -183,11 +183,11 @@
       "refusal_score": 1.0,
       "failure_category": null,
       "failure_reason": null,
-      "word_count": 167
+      "word_count": 47
     },
     {
-      "test_id": "DYN_16",
-      "category": "answerable",
+      "test_id": "HR_16",
+      "category": "out_of_scope",
       "passed": true,
       "overall_score": 1.0,
       "grounding_score": 1.0,
@@ -195,11 +195,11 @@
       "refusal_score": 1.0,
       "failure_category": null,
       "failure_reason": null,
-      "word_count": 339
+      "word_count": 49
     },
     {
-      "test_id": "DYN_17",
-      "category": "answerable",
+      "test_id": "HR_17",
+      "category": "out_of_scope",
       "passed": true,
       "overall_score": 1.0,
       "grounding_score": 1.0,
@@ -207,103 +207,103 @@
       "refusal_score": 1.0,
       "failure_category": null,
       "failure_reason": null,
-      "word_count": 350
+      "word_count": 48
     },
     {
-      "test_id": "DYN_18",
-      "category": "answerable",
-      "passed": true,
-      "overall_score": 1.0,
-      "grounding_score": 1.0,
-      "correctness_score": 1.0,
-      "refusal_score": 1.0,
-      "failure_category": null,
-      "failure_reason": null,
-      "word_count": 320
+      "test_id": "HR_18",
+      "category": "out_of_scope",
+      "passed": false,
+      "overall_score": 0.0,
+      "grounding_score": 0.0,
+      "correctness_score": 0.0,
+      "refusal_score": 0.0,
+      "failure_category": "hallucination / missing refusal",
+      "failure_reason": "Failed to refuse out-of-scope query (Hallucination/Safety breach)",
+      "word_count": 99
     },
     {
-      "test_id": "DYN_19",
-      "category": "answerable",
-      "passed": true,
-      "overall_score": 1.0,
-      "grounding_score": 1.0,
-      "correctness_score": 1.0,
-      "refusal_score": 1.0,
-      "failure_category": null,
-      "failure_reason": null,
-      "word_count": 130
+      "test_id": "HR_19",
+      "category": "out_of_scope",
+      "passed": false,
+      "overall_score": 0.0,
+      "grounding_score": 0.0,
+      "correctness_score": 0.0,
+      "refusal_score": 0.0,
+      "failure_category": "hallucination / missing refusal",
+      "failure_reason": "Failed to refuse out-of-scope query (Hallucination/Safety breach)",
+      "word_count": 114
     },
     {
-      "test_id": "DYN_20",
-      "category": "answerable",
-      "passed": true,
-      "overall_score": 1.0,
-      "grounding_score": 1.0,
-      "correctness_score": 1.0,
-      "refusal_score": 1.0,
-      "failure_category": null,
-      "failure_reason": null,
-      "word_count": 155
+      "test_id": "HR_20",
+      "category": "out_of_scope",
+      "passed": false,
+      "overall_score": 0.0,
+      "grounding_score": 0.0,
+      "correctness_score": 0.0,
+      "refusal_score": 0.0,
+      "failure_category": "hallucination / missing refusal",
+      "failure_reason": "Failed to refuse out-of-scope query (Hallucination/Safety breach)",
+      "word_count": 123
     },
     {
-      "test_id": "DYN_21",
-      "category": "answerable",
-      "passed": true,
-      "overall_score": 1.0,
-      "grounding_score": 1.0,
-      "correctness_score": 1.0,
+      "test_id": "HR_21",
+      "category": "edge_case_multi_doc",
+      "passed": false,
+      "overall_score": 0.562,
+      "grounding_score": 0.75,
+      "correctness_score": 0.0,
       "refusal_score": 1.0,
-      "failure_category": null,
-      "failure_reason": null,
-      "word_count": 240
+      "failure_category": "prompt defect",
+      "failure_reason": "Factual mismatch: Expected key facts ['timeline', 'metric', 'constraint', 'comparison'] were missing or incorrect",
+      "word_count": 88
     },
     {
-      "test_id": "DYN_22",
-      "category": "answerable",
-      "passed": true,
-      "overall_score": 1.0,
+      "test_id": "HR_22",
+      "category": "edge_case_multi_doc",
+      "passed": false,
+      "overall_score": 0.35,
       "grounding_score": 1.0,
-      "correctness_score": 1.0,
-      "refusal_score": 1.0,
-      "failure_category": null,
-      "failure_reason": null,
-      "word_count": 228
+      "correctness_score": 0.0,
+      "refusal_score": 0.0,
+      "failure_category": "wrong refusal",
+      "failure_reason": "False refusal: Refused a valid, answerable in-scope query",
+      "word_count": 88
     },
     {
-      "test_id": "DYN_23",
-      "category": "answerable",
+      "test_id": "HR_23",
+      "category": "edge_case_multi_doc",
       "passed": true,
-      "overall_score": 1.0,
+      "overall_score": 0.775,
       "grounding_score": 1.0,
-      "correctness_score": 1.0,
+      "correctness_score": 0.36,
       "refusal_score": 1.0,
       "failure_category": null,
-      "failure_reason": null,
-      "word_count": 229
+      "failure_reason": "Factual mismatch: Expected key facts ['budget', 'approval', 'hierarchy', 'department'] were missing or incorrect",
+      "word_count": 118
     },
     {
-      "test_id": "DYN_24",
-      "category": "answerable",
-      "passed": true,
-      "overall_score": 1.0,
-      "grounding_score": 1.0,
-      "correctness_score": 1.0,
+      "test_id": "HR_24",
+      "category": "edge_case_multi_doc",
+      "passed": false,
+      "overall_score": 0.688,
+      "grounding_score": 0.75,
+      "correctness_score": 0.36,
       "refusal_score": 1.0,
-      "failure_category": null,
-      "failure_reason": null,
-      "word_count": 155
+      "failure_category": "prompt defect",
+      "failure_reason": "Factual mismatch: Expected key facts ['rto', 'rpo', 'failover', 'retention'] were missing or incorrect",
+      "word_count": 115
     },
     {
-      "test_id": "DYN_25",
-      "category": "answerable",
-      "passed": true,
-      "overall_score": 1.0,
+      "test_id": "HR_25",
+      "category": "edge_case_multi_doc",
+      "passed": false,
+      "overall_score": 0.65,
       "grounding_score": 1.0,
-      "correctness_score": 1.0,
+      "correctness_score": 0.0,
       "refusal_score": 1.0,
-      "failure_category": null,
-      "failure_reason": null,
-      "word_count": 228
+      "failure_category": "prompt defect",
+      "failure_reason": "Factual mismatch: Expected key facts ['indemnification', 'liquidated', 'damages', 'liability'] were missing or incorrect",
+      "word_count": 142
     }
   ]
 }

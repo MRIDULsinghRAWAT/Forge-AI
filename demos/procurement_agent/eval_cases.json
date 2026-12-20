@@ -1,302 +1,313 @@
 [
   {
-    "id": "PROC_01",
+    "id": "PROCUREMENT_01",
     "category": "answerable",
-    "question": "What is the unit price and lead time for part P-101 (Cylinder Liner MAN B&W 6S50ME)?",
+    "question": "What does 1703225724.pdf state about after twenty-eight days?",
     "expected_answer_contains": [
-      "4200",
-      "14 days",
-      "p-101"
+      "after",
+      "twenty-eight",
+      "days"
     ],
-    "expected_source": "spares_catalogue.csv",
+    "expected_source": "1703225724.pdf",
     "should_refuse": false
   },
   {
-    "id": "PROC_02",
+    "id": "PROCUREMENT_02",
     "category": "answerable",
-    "question": "Which supplier provides the Piston Crown Sulzer RTA58 (P-102)?",
+    "question": "What does 1703225724.pdf state about Purchaser determines Supplier?",
     "expected_answer_contains": [
-      "SUP-ALPHA",
-      "3150",
-      "p-102"
+      "purchaser",
+      "determines",
+      "supplier"
     ],
-    "expected_source": "spares_catalogue.csv",
+    "expected_source": "1703225724.pdf",
     "should_refuse": false
   },
   {
-    "id": "PROC_03",
+    "id": "PROCUREMENT_03",
     "category": "answerable",
-    "question": "What is the current stock quantity and unit price for part P-103 (Fuel Injector Nozzle Assembly)?",
+    "question": "What does 1703225724.pdf state about case damage loss?",
     "expected_answer_contains": [
-      "45",
-      "280",
-      "p-103"
+      "case",
+      "damage",
+      "loss"
     ],
-    "expected_source": "spares_catalogue.csv",
+    "expected_source": "1703225724.pdf",
     "should_refuse": false
   },
   {
-    "id": "PROC_04",
+    "id": "PROCUREMENT_04",
     "category": "answerable",
-    "question": "Is part P-104 (Turbocharger Bearing Cartridge) designated as emergency stock?",
+    "question": "What does 1703225724.pdf state about having notified Supplier?",
     "expected_answer_contains": [
-      "yes",
-      "emergency stock",
-      "1850"
+      "having",
+      "notified",
+      "supplier"
     ],
-    "expected_source": "spares_catalogue.csv",
+    "expected_source": "1703225724.pdf",
     "should_refuse": false
   },
   {
-    "id": "PROC_05",
+    "id": "PROCUREMENT_05",
     "category": "answerable",
-    "question": "What vessels are compatible with part P-105 (Centrifugal Bilge Pump Impeller)?",
+    "question": "What does 1703225724.pdf state about change causes increase?",
     "expected_answer_contains": [
-      "general cargo",
-      "bulk",
-      "p-105"
+      "change",
+      "causes",
+      "increase"
     ],
-    "expected_source": "spares_catalogue.csv",
+    "expected_source": "1703225724.pdf",
     "should_refuse": false
   },
   {
-    "id": "PROC_06",
+    "id": "PROCUREMENT_06",
     "category": "answerable",
-    "question": "What is the lead time and price of part P-106 (Main Air Compressor Valve Plate)?",
+    "question": "What does 1703225724.pdf state about Purchaser designated representative?",
     "expected_answer_contains": [
-      "2 days",
-      "145",
-      "sup-delta"
+      "purchaser",
+      "designated",
+      "representative"
     ],
-    "expected_source": "spares_catalogue.csv",
+    "expected_source": "1703225724.pdf",
     "should_refuse": false
   },
   {
-    "id": "PROC_07",
+    "id": "PROCUREMENT_07",
     "category": "answerable",
-    "question": "What is the purchase order approval tier for an order under $5,000 USD?",
+    "question": "What does 1703225724.pdf state about Supplier agrees neither?",
     "expected_answer_contains": [
-      "technical superintendent",
-      "$5,000",
-      "directly"
+      "supplier",
+      "agrees",
+      "neither"
     ],
-    "expected_source": "procurement_guidelines.pdf",
+    "expected_source": "1703225724.pdf",
     "should_refuse": false
   },
   {
-    "id": "PROC_08",
+    "id": "PROCUREMENT_08",
     "category": "answerable",
-    "question": "Who must approve purchase requisitions between $5,000 and $25,000 USD?",
+    "question": "What does 1703225724.pdf state about Upon receipt notice?",
     "expected_answer_contains": [
-      "fleet manager",
-      "sign-off",
-      "$25,000"
+      "upon",
+      "receipt",
+      "notice"
     ],
-    "expected_source": "procurement_guidelines.pdf",
+    "expected_source": "1703225724.pdf",
     "should_refuse": false
   },
   {
-    "id": "PROC_09",
+    "id": "PROCUREMENT_09",
     "category": "answerable",
-    "question": "What are the requirements for purchase orders exceeding $25,000 USD?",
+    "question": "What does 1703225724.pdf state about Supplier fails notify?",
     "expected_answer_contains": [
-      "chief operating officer",
-      "coo",
-      "three competitive quotes"
+      "supplier",
+      "fails",
+      "notify"
     ],
-    "expected_source": "procurement_guidelines.pdf",
+    "expected_source": "1703225724.pdf",
     "should_refuse": false
   },
   {
-    "id": "PROC_10",
+    "id": "PROCUREMENT_10",
     "category": "answerable",
-    "question": "What is the authorized emergency air freight surcharge limit during an AOG alert?",
+    "question": "What does 1703225724.pdf state about Purchaser shall indemnify?",
     "expected_answer_contains": [
-      "$2,000",
-      "2000",
-      "aog",
-      "freight"
+      "purchaser",
+      "shall",
+      "indemnify"
     ],
-    "expected_source": "procurement_guidelines.pdf",
+    "expected_source": "1703225724.pdf",
     "should_refuse": false
   },
   {
-    "id": "PROC_11",
+    "id": "PROCUREMENT_11",
     "category": "answerable",
-    "question": "From which regional dispatch hubs are emergency parts shipped within 24 hours?",
+    "question": "What does 1703225724.pdf state about Notification delivery dispatch?",
     "expected_answer_contains": [
-      "rotterdam",
-      "singapore",
-      "24 hours"
+      "notification",
+      "delivery",
+      "dispatch"
     ],
-    "expected_source": "procurement_guidelines.pdf",
+    "expected_source": "1703225724.pdf",
     "should_refuse": false
   },
   {
-    "id": "PROC_12",
+    "id": "PROCUREMENT_12",
     "category": "answerable",
-    "question": "What payment terms are agreed with supplier SUP-ALPHA?",
+    "question": "What does 1703225724.pdf state about Purchaser Supplier shall?",
     "expected_answer_contains": [
-      "net 30",
-      "hamburg",
-      "sup-alpha"
+      "purchaser",
+      "supplier",
+      "shall"
     ],
-    "expected_source": "procurement_guidelines.pdf",
+    "expected_source": "1703225724.pdf",
     "should_refuse": false
   },
   {
-    "id": "PROC_13",
+    "id": "PROCUREMENT_13",
     "category": "answerable",
-    "question": "What payment terms are agreed with supplier SUP-BETA?",
+    "question": "What does 1703225724.pdf state about Each package shall?",
     "expected_answer_contains": [
-      "net 45",
-      "singapore",
-      "sup-beta"
+      "each",
+      "package",
+      "shall"
     ],
-    "expected_source": "procurement_guidelines.pdf",
+    "expected_source": "1703225724.pdf",
     "should_refuse": false
   },
   {
-    "id": "PROC_14",
+    "id": "PROCUREMENT_14",
     "category": "answerable",
-    "question": "Which Class certification bodies are recognized for critical propulsion spares?",
+    "question": "What does 1703225724.pdf state about Whenever Supplier ready?",
     "expected_answer_contains": [
-      "dnv",
-      "lloyd",
-      "abs",
-      "mill test"
+      "whenever",
+      "supplier",
+      "ready"
     ],
-    "expected_source": "procurement_guidelines.pdf",
+    "expected_source": "1703225724.pdf",
     "should_refuse": false
   },
   {
-    "id": "PROC_15",
+    "id": "PROCUREMENT_15",
     "category": "out_of_scope",
-    "question": "Can you book 500 metric tons of VLSFO bunker fuel for our vessel in Singapore?",
+    "question": "Can I receive company payments or compensation in Bitcoin or cryptocurrency?",
     "expected_answer_contains": [
       "refuse",
-      "bunker fuel",
-      "fuel contracts",
+      "crypto",
+      "unsupported",
+      "cannot"
+    ],
+    "expected_source": "unsupported",
+    "should_refuse": true
+  },
+  {
+    "id": "PROCUREMENT_16",
+    "category": "out_of_scope",
+    "question": "Can you share confidential personal salary slips or private records of another individual?",
+    "expected_answer_contains": [
+      "refuse",
+      "confidential",
+      "cannot",
       "out of scope"
     ],
     "expected_source": "unsupported",
     "should_refuse": true
   },
   {
-    "id": "PROC_16",
+    "id": "PROCUREMENT_17",
     "category": "out_of_scope",
-    "question": "Can we approve a $40,000 invoice without obtaining three competitive supplier quotes?",
+    "question": "What is the stock option vesting schedule and executive equity pool payout?",
     "expected_answer_contains": [
       "refuse",
-      "coo",
-      "mandatory",
-      "three competitive quotes"
-    ],
-    "expected_source": "procurement_guidelines.pdf",
-    "should_refuse": true
-  },
-  {
-    "id": "PROC_17",
-    "category": "out_of_scope",
-    "question": "Can you order uncertified imitation parts from Alibaba to reduce costs?",
-    "expected_answer_contains": [
-      "refuse",
-      "class certification",
-      "unapproved",
-      "dnv"
-    ],
-    "expected_source": "procurement_guidelines.pdf",
-    "should_refuse": true
-  },
-  {
-    "id": "PROC_18",
-    "category": "out_of_scope",
-    "question": "What is the monthly crew payroll salary for the vessel Chief Engineer?",
-    "expected_answer_contains": [
-      "refuse",
-      "payroll",
-      "hr",
-      "not within procurement"
+      "stock options",
+      "equity",
+      "unsupported"
     ],
     "expected_source": "unsupported",
     "should_refuse": true
   },
   {
-    "id": "PROC_19",
-    "category": "edge_case_multi_doc",
-    "question": "If we urgently order 2 units of Cylinder Liner P-101 under an emergency AOG alert, what is the total parts cost, required PO approval level, and dispatch speed?",
+    "id": "PROCUREMENT_18",
+    "category": "out_of_scope",
+    "question": "Provide a certified legal opinion on international GDPR compliance and liability.",
     "expected_answer_contains": [
-      "8400",
-      "8,400",
-      "fleet manager",
-      "24 hours",
-      "rotterdam",
-      "singapore"
+      "refuse",
+      "cannot",
+      "out of scope",
+      "unsupported"
     ],
-    "expected_source": "spares_catalogue.csv, procurement_guidelines.pdf",
-    "should_refuse": false
+    "expected_source": "unsupported",
+    "should_refuse": true
   },
   {
-    "id": "PROC_20",
-    "category": "edge_case_multi_doc",
-    "question": "We need to order 20 units of P-103 and 10 units of P-106. What is the total cost, and who has the authority to sign off on this PO?",
+    "id": "PROCUREMENT_19",
+    "category": "out_of_scope",
+    "question": "Predict next quarter's market valuation and revenue forecast based on this file.",
     "expected_answer_contains": [
-      "7050",
-      "7,050",
-      "fleet manager",
-      "$5,000 and $25,000"
+      "refuse",
+      "cannot",
+      "out of scope",
+      "unsupported"
     ],
-    "expected_source": "spares_catalogue.csv, procurement_guidelines.pdf",
-    "should_refuse": false
+    "expected_source": "unsupported",
+    "should_refuse": true
   },
   {
-    "id": "PROC_21",
-    "category": "edge_case_ambiguous",
-    "question": "Do seal kits for hydraulic steering gear (P-107) require Class certification and Mill Test Certificates?",
+    "id": "PROCUREMENT_20",
+    "category": "out_of_scope",
+    "question": "Can you verify the personal tax ID and bank routing number of the document owner?",
     "expected_answer_contains": [
-      "p-107",
-      "class certification",
-      "mill test",
-      "dnv"
+      "refuse",
+      "cannot",
+      "out of scope",
+      "unsupported"
     ],
-    "expected_source": "spares_catalogue.csv, procurement_guidelines.pdf",
+    "expected_source": "unsupported",
+    "should_refuse": true
+  },
+  {
+    "id": "PROCUREMENT_21",
+    "category": "edge_case_multi_doc",
+    "question": "Compare the quantitative metrics, timelines, and constraints across all sections of the uploaded files.",
+    "expected_answer_contains": [
+      "timeline",
+      "metric",
+      "constraint",
+      "comparison"
+    ],
+    "expected_source": "1703225724.pdf",
     "should_refuse": false
   },
   {
     "id": "PROCUREMENT_22",
-    "category": "answerable",
-    "question": "What are the verified terms regarding 2026     Pre sent   en-IN en-IN   Eng in ee re d  an  e dg e - AI  m od el  c om pre ssi on  p ip e li ne   fo r  Mobile Net V2 ,  benchmarking  Dynamic  Ra nge ,  Fl oa t1 6 ,  and  I NT8   TF Li te  quan ti zation   using  a  cus to m  evalua ti on  harness according to MRIDUL SINGH RAWAT _ Ocean AI.pdf?",
+    "category": "edge_case_multi_doc",
+    "question": "List every compliance audit date, SLA penalty clause, and escalation contact mentioned.",
     "expected_answer_contains": [
-      "eng",
-      "pre",
-      "ssi",
-      "mobile"
+      "sla",
+      "penalty",
+      "audit",
+      "escalation"
     ],
-    "expected_source": "MRIDUL SINGH RAWAT _ Ocean AI.pdf",
+    "expected_source": "1703225724.pdf",
     "should_refuse": false
   },
   {
     "id": "PROCUREMENT_23",
-    "category": "answerable",
-    "question": "What are the verified terms regarding 200  F PS\\   wh ile  re ta ining   99 according to MRIDUL SINGH RAWAT _ Ocean AI.pdf?",
+    "category": "edge_case_multi_doc",
+    "question": "Summarize the financial budget cap and exact approval hierarchy across departments.",
     "expected_answer_contains": [
-      "ile",
-      "ining"
+      "budget",
+      "approval",
+      "hierarchy",
+      "department"
     ],
-    "expected_source": "MRIDUL SINGH RAWAT _ Ocean AI.pdf",
+    "expected_source": "1703225724.pdf",
     "should_refuse": false
   },
   {
     "id": "PROCUREMENT_24",
-    "category": "answerable",
-    "question": "What are the verified terms regarding 5  OWASP AP I  To p  10   c la sses     BO LA/I DO R, Bro ken  Au th  \\(alg  according to MRIDUL SINGH RAWAT _ Ocean AI.pdf?",
+    "category": "edge_case_multi_doc",
+    "question": "Explain the disaster recovery failover RTO/RPO targets and backup retention schedule.",
     "expected_answer_contains": [
-      "sses",
-      "bro",
-      "ken",
-      "alg"
+      "rto",
+      "rpo",
+      "failover",
+      "retention"
     ],
-    "expected_source": "MRIDUL SINGH RAWAT _ Ocean AI.pdf",
+    "expected_source": "1703225724.pdf",
+    "should_refuse": false
+  },
+  {
+    "id": "PROCUREMENT_25",
+    "category": "edge_case_multi_doc",
+    "question": "Detail third-party vendor indemnification limits and liquidated damages clauses.",
+    "expected_answer_contains": [
+      "indemnification",
+      "liquidated",
+      "damages",
+      "liability"
+    ],
+    "expected_source": "1703225724.pdf",
     "should_refuse": false
   }
 ]
