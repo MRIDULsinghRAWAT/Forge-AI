@@ -862,7 +862,13 @@ with right_workspace:
                         st.session_state.chat_history = []
                         st.rerun()
 
-                if "chat_runner_instance" not in st.session_state or st.session_state.get("current_agent_file") != chosen_agent or st.session_state.get("current_chat_folder") != chat_data_folder:
+                # Always re-create ChatRunner if model config changed or switching agent/folder
+                if (
+                    "chat_runner_instance" not in st.session_state
+                    or st.session_state.get("current_agent_file") != chosen_agent
+                    or st.session_state.get("current_chat_folder") != chat_data_folder
+                    or getattr(st.session_state.chat_runner_instance.llm, "gemini_model", "") != "gemini-3.5-flash-lite"
+                ):
                     st.session_state.chat_runner_instance = ChatRunner(chosen_agent, data_folder=chat_data_folder)
                     st.session_state.current_agent_file = chosen_agent
                     st.session_state.current_chat_folder = chat_data_folder

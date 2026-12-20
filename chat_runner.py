@@ -44,9 +44,11 @@ class ChatRunner:
         return "datasets"
 
     def _clean_text(self, text: str) -> str:
-        """Remove PDF artifacts: font descriptors, locale tags, excessive whitespace."""
+        """Remove PDF artifacts: font descriptors, locale tags, tofu/bullet glyphs, excessive whitespace."""
         text = re.sub(r'\b[A-Z]{6}\+[A-Za-z0-9\-]+\b', '', text)   # AAAAAA+FontName
         text = re.sub(r'\ben-[A-Z]{2}\b', '', text)                 # en-IN etc
+        text = re.sub(r'[\ue000-\uf8ff\u25a0-\u25ff\ufffd]', ' ', text)  # PUA/tofu bullet boxes
+        text = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f]', ' ', text)   # control chars
         text = re.sub(r'\s{3,}', '  ', text)                        # excessive spaces
         text = re.sub(r'^\s+', '', text, flags=re.MULTILINE)        # leading whitespace
         return text.strip()
@@ -186,17 +188,22 @@ class ChatRunner:
 
         # Optional live Gemini synthesis with automatic primary -> fallback1 -> fallback2 failover
         if self.llm.has_live_gemini_key():
+            # Pass up to 6 diverse retrieved chunks (cleanly stripped) for rich synthesis
             ctx_chunks = "\n\n---\n\n".join(
-                f"[Source: {r.get('source', 'document')}]\n{self._clean_text(r.get('content', ''))[:1200]}"
-                for r in retrieved[:4]
+                f"[Source: {r.get('source', 'document')}]\n{self._clean_text(r.get('content', ''))[:1600]}"
+                for r in retrieved[:6]
             )
             if tool_results:
                 ctx_chunks += "\n\n[Verified Tool Results]\n" + "\n".join(tool_results)
             synth_prompt = (
                 f"User Question: {user_query}\n\n"
                 f"Retrieved Verified Context:\n{ctx_chunks}\n\n"
-                "Answer concisely and accurately using ONLY the context above. "
-                "If the context does not answer the question, refuse politely."
+                "Respond in clean, well-structured Markdown using ONLY the context above:\n"
+                "1. Start with a 1-2 sentence **Direct Answer**.\n"
+                "2. Follow with clear **Key Details / Breakdown** using concise bullet points (group by category if listing skills, items, rules, or projects).\n"
+                "3. Do NOT repeat raw PDF headers, broken symbols, or duplicate bullets.\n"
+                "4. If the context does not fully answer the question (for example, only covers part of the documents), state that clearly under a brief **Note**.\n"
+                "5. Do NOT include a Sources Cited section — I will append it automatically."
             )
             llm_reply = self.llm.generate(
                 synth_prompt,
@@ -213,7 +220,8 @@ class ChatRunner:
                     "provider": self.llm.last_used_provider,
                 }
 
-        answer_text = f"**Key Policy Summary:**\n\n{body_text}\n\n---\n**Sources Cited:**\n" + "\n".join(f"- {c}" for c in citations)
+        # Clean offline fallback (no raw tofu glyphs, crisp heading)
+        answer_text = f"**Summary (Offline Extractive Mode):**\n\n{body_text}\n\n---\n**Sources Cited:**\n" + "\n".join(f"- {c}" for c in citations)
         return {
             "answer": answer_text,
             "citations": citations,
