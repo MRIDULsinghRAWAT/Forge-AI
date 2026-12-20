@@ -48,6 +48,8 @@ class DocumentLoader:
         """Extract text from PDF using pypdf (high-quality) with zlib fallback."""
         # --- Primary: pypdf gives clean, properly ordered text ---
         try:
+            import logging
+            logging.getLogger("pypdf").setLevel(logging.ERROR)
             from pypdf import PdfReader
             reader = PdfReader(file_path)
             pages = []

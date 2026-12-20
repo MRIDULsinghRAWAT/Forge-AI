@@ -424,14 +424,17 @@ class EvalGenerator:
             for m in matches[:4]:
                 if len(extracted_cases) >= 14:
                     break
-                heading = m[0].strip().replace("\n", " ")
+                heading = re.sub(r'\s+', ' ', m[0].replace("\n", " ")).strip()
+                heading_clean = heading.split(':')[0].strip()
+                if any(bad in heading_clean.lower() for bad in ["dear ", "sincerely", "regards", "table of contents", "page "]):
+                    continue
                 fact_snippet = m[1].strip()
                 terms = [w.lower() for w in re.findall(r'\b[a-zA-Z0-9$%,]{4,}\b', fact_snippet) if w.lower() not in stop_words][:3]
                 if terms and len(fact_snippet) > 15:
                     _add_case({
                         "id": f"DYN_{len(extracted_cases)+1:02d}",
                         "category": "answerable",
-                        "question": f"What are the verified terms regarding {heading.split(':')[0]} according to {filename}?",
+                        "question": f"What are the verified terms regarding {heading_clean} according to {filename}?",
                         "expected_answer_contains": terms,
                         "expected_source": filename,
                         "should_refuse": False

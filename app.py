@@ -460,6 +460,10 @@ st.markdown("""
 </div>
 """.replace("__BG_CSS__", _bg_css), unsafe_allow_html=True)
 
+@st.cache_data(show_spinner=False)
+def _cached_load_documents(folder_path: str):
+    return DocumentLoader(folder_path).load_documents()
+
 if "active_view" not in st.session_state:
     st.session_state["active_view"] = 0
 
@@ -553,12 +557,12 @@ with right_workspace:
                             with open(os.path.join(upload_dir, uf.name), "wb") as out_f:
                                 out_f.write(uf.getbuffer())
                         st.session_state.pop("chat_runner_instance", None)
+                        st.cache_data.clear()
                     folder_choice = upload_dir
 
             if st.button("1. Analyze Documents & Requirements", type="primary"):
                 with st.spinner("Reading documents and running Groundability Guard..."):
-                    loader = DocumentLoader(folder_choice)
-                    docs = loader.load_documents()
+                    docs = _cached_load_documents(folder_choice)
                     interviewer = RequirementsInterviewer()
                     groundability = interviewer.inspect_groundability(brief_input, docs)
                     reqs = interviewer.build_requirements_document(brief_input, {}, docs)

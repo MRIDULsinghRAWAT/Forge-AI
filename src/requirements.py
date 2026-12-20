@@ -15,7 +15,7 @@ class RequirementsInterviewer:
         self.llm = llm_client or LLMClient()
 
     def inspect_groundability(self, brief: str, documents: List[Dict[str, Any]]) -> Dict[str, Any]:
-        doc_corpus = " ".join([d.get("content", "") for d in documents]).lower()
+        doc_corpus = " ".join([d.get("filename", "") + " " + d.get("content", "") for d in documents]).lower()
         brief_lower = brief.lower()
 
         # Identify requested concepts in brief
@@ -48,13 +48,25 @@ class RequirementsInterviewer:
             "pdfs", "pdf", "csvs", "csv", "text", "markdown", "json", "rules", "guide", "protocol",
             "protocols", "shore", "employee", "employees", "system", "model", "tool", "tools"
         }
+        spelling_map = {
+            "catalogue": "catalog",
+            "catalogues": "catalog",
+            "organisation": "organization",
+            "labour": "labor",
+            "programme": "program",
+            "authorisation": "authorization",
+            "behaviour": "behavior",
+            "analyse": "analyze",
+            "summarise": "summarize",
+            "recognise": "recognize",
+        }
         brief_terms = [w for w in re.findall(r"\b[a-zA-Z]{4,}\b", brief_lower) if w not in generic_brief_words]
         seen_ungrounded = set()
         if doc_corpus.strip():
             for term in brief_terms:
-                if term not in doc_corpus and term not in seen_ungrounded:
-                    # Also check simple singular/stem match (e.g., "allowances" -> "allowance")
-                    stem = term[:-1] if term.endswith("s") and len(term) > 4 else term
+                norm = spelling_map.get(term, term)
+                if term not in doc_corpus and norm not in doc_corpus and term not in seen_ungrounded:
+                    stem = norm[:-1] if norm.endswith("s") and len(norm) > 4 else norm
                     if stem not in doc_corpus:
                         seen_ungrounded.add(term)
                         unsupported_items.append(
