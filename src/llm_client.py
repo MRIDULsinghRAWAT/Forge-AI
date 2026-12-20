@@ -34,7 +34,7 @@ class LLMClient:
         self.provider = provider or _get_secret("LLM_PROVIDER", "gemini")
         self.model = model or _get_secret("OLLAMA_MODEL", "llama3.2")
         self.ollama_url = _get_secret("OLLAMA_BASE_URL", "http://localhost:11434")
-        self.gemini_model = _get_secret("GEMINI_MODEL", "gemini-2.5-flash")
+        self.gemini_model = _get_secret("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
         # Load primary + 2 fallback Gemini API keys (ignoring empty/duplicate entries)
         raw_keys = [
