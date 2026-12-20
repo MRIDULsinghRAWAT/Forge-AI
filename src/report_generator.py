@@ -116,3 +116,96 @@ This agent is certified for deployment within the defined scope. All out-of-scop
         with open(os.path.join(output_dir, "performance_report.md"), "w", encoding="utf-8") as f:
             f.write(report_md)
 
+    def generate_pdf_bytes(self, report_md: str) -> bytes:
+        """Convert Markdown performance report into a clean, styled PDF (bytes) using fpdf2."""
+        from fpdf import FPDF
+        import re
+
+        def _safe(text: str) -> str:
+            replacements = {
+                "\u2014": "-", "\u2013": "-", "\u2018": "'", "\u2019": "'",
+                "\u201c": '"', "\u201d": '"', "\u2022": "-", "\u2192": "->",
+                "\u2265": ">=", "\u2264": "<=", "\u00d7": "x", "\u2026": "...",
+            }
+            for k, v in replacements.items():
+                text = text.replace(k, v)
+            return text.encode("latin-1", errors="ignore").decode("latin-1")
+
+        pdf = FPDF()
+        pdf.set_auto_page_break(auto=True, margin=14)
+        pdf.set_margins(14, 14, 14)
+        pdf.add_page()
+        effective_w = pdf.w - pdf.l_margin - pdf.r_margin
+
+        in_code = False
+        for raw_line in report_md.splitlines():
+            line = _safe(raw_line.rstrip())
+            stripped = line.strip()
+
+            if stripped.startswith("```"):
+                in_code = not in_code
+                pdf.ln(1)
+                continue
+
+            if in_code:
+                pdf.set_font("Courier", size=8)
+                pdf.set_text_color(40, 40, 40)
+                pdf.set_x(pdf.l_margin)
+                pdf.multi_cell(effective_w, 4.2, line or " ")
+                continue
+
+            if not stripped:
+                pdf.ln(2)
+                continue
+
+            if stripped == "---":
+                pdf.ln(1)
+                y = pdf.get_y()
+                pdf.set_draw_color(200, 200, 200)
+                pdf.line(pdf.l_margin, y, pdf.w - pdf.r_margin, y)
+                pdf.ln(3)
+                continue
+
+            # Strip inline markdown emphasis / backticks for crisp readable PDF output
+            clean = re.sub(r"\*\*(.*?)\*\*", r"\1", stripped)
+            clean = re.sub(r"\*(.*?)\*", r"\1", clean)
+            clean = clean.replace("`", "")
+
+            if stripped.startswith("# "):
+                pdf.set_font("Helvetica", "B", 16)
+                pdf.set_text_color(15, 23, 42)
+                pdf.set_x(pdf.l_margin)
+                pdf.multi_cell(effective_w, 8, clean[2:].strip())
+                pdf.ln(1)
+            elif stripped.startswith("## "):
+                pdf.ln(2)
+                pdf.set_font("Helvetica", "B", 12)
+                pdf.set_text_color(30, 41, 59)
+                pdf.set_x(pdf.l_margin)
+                pdf.multi_cell(effective_w, 7, clean[3:].strip())
+            elif stripped.startswith("### "):
+                pdf.set_font("Helvetica", "B", 10)
+                pdf.set_text_color(51, 65, 85)
+                pdf.set_x(pdf.l_margin)
+                pdf.multi_cell(effective_w, 6, clean[4:].strip())
+            elif stripped.startswith("|") and "---" in stripped:
+                continue
+            elif stripped.startswith("|"):
+                cells = [c.strip() for c in clean.strip("|").split("|")]
+                pdf.set_font("Courier", size=8)
+                pdf.set_text_color(30, 30, 30)
+                pdf.set_x(pdf.l_margin)
+                pdf.multi_cell(effective_w, 4.5, " | ".join(cells))
+            elif stripped.startswith("- ") or stripped.startswith("* "):
+                pdf.set_font("Helvetica", size=9.5)
+                pdf.set_text_color(40, 40, 40)
+                pdf.set_x(pdf.l_margin + 3)
+                pdf.multi_cell(effective_w - 3, 5, f"- {clean[2:].strip()}")
+            else:
+                pdf.set_font("Helvetica", size=9.5)
+                pdf.set_text_color(40, 40, 40)
+                pdf.set_x(pdf.l_margin)
+                pdf.multi_cell(effective_w, 5, clean)
+
+        return bytes(pdf.output())
+

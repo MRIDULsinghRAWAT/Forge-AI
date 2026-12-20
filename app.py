@@ -790,13 +790,15 @@ with right_workspace:
                     m4.metric("Tools Attached", len(final_agent.get("attached_tools", [])))
                     st.write(f"**Agent Name:** `{raw_name}` | **Agent ID:** `{final_agent['agent_id']}` (Version {final_agent['version']})")
                     st.success(f"**Saved Location:** `{demo_dir}/agent_definition.json`, `{demo_dir}/eval_cases.json`, `{demo_dir}/scorecard.json`, `{demo_dir}/performance_report.md`")
-                    d1, d2, d3 = st.columns(3)
+                    d1, d2, d3, d4 = st.columns(4)
                     with d1:
-                        st.download_button("Download Agent JSON", json.dumps(final_agent, indent=2), "agent_definition.json", use_container_width=True)
+                        st.download_button("Agent JSON", json.dumps(final_agent, indent=2), "agent_definition.json", use_container_width=True)
                     with d2:
-                        st.download_button("Download Report (MD)", report_md, "performance_report.md", use_container_width=True)
+                        st.download_button("Report (PDF)", report_gen.generate_pdf_bytes(report_md), f"{safe_slug}_performance_report.pdf", mime="application/pdf", use_container_width=True)
                     with d3:
-                        st.download_button("Download Eval Cases", json.dumps(test_cases, indent=2), "eval_cases.json", use_container_width=True)
+                        st.download_button("Report (MD)", report_md, f"{safe_slug}_performance_report.md", use_container_width=True)
+                    with d4:
+                        st.download_button("Eval Cases", json.dumps(test_cases, indent=2), "eval_cases.json", use_container_width=True)
 
         elif st.session_state["active_view"] == 1:
             st.header("Interactive Agent Chat Runner")
@@ -919,11 +921,23 @@ with right_workspace:
                         pass
                 with open(selected_rep, "r", encoding="utf-8") as f:
                     _rep_content = f.read()
-                st.download_button(
-                    "Download This Evaluation Report (Markdown)",
-                    _rep_content,
-                    file_name=f"{os.path.basename(os.path.dirname(selected_rep))}_performance_report.md",
-                )
+                _rep_slug = os.path.basename(os.path.dirname(selected_rep))
+                _rd1, _rd2 = st.columns(2)
+                with _rd1:
+                    st.download_button(
+                        "Download Report (PDF)",
+                        ReportGenerator().generate_pdf_bytes(_rep_content),
+                        file_name=f"{_rep_slug}_performance_report.pdf",
+                        mime="application/pdf",
+                        use_container_width=True,
+                    )
+                with _rd2:
+                    st.download_button(
+                        "Download Report (Markdown)",
+                        _rep_content,
+                        file_name=f"{_rep_slug}_performance_report.md",
+                        use_container_width=True,
+                    )
                 st.markdown(_rep_content)
 
         elif st.session_state["active_view"] == 3:
@@ -978,6 +992,21 @@ with right_workspace:
                                 key=f"dl_saved_{idx}",
                                 use_container_width=True,
                             )
+                            _rep_path = os.path.join(agent_dir, "performance_report.md")
+                            if os.path.exists(_rep_path):
+                                try:
+                                    with open(_rep_path, "r", encoding="utf-8") as _rpf:
+                                        _rp_pdf = ReportGenerator().generate_pdf_bytes(_rpf.read())
+                                    st.download_button(
+                                        "Report (PDF)",
+                                        _rp_pdf,
+                                        file_name=f"{folder_label}_performance_report.pdf",
+                                        mime="application/pdf",
+                                        key=f"dl_pdf_{idx}",
+                                        use_container_width=True,
+                                    )
+                                except Exception:
+                                    pass
                             _ec_path = os.path.join(agent_dir, "eval_cases.json")
                             if os.path.exists(_ec_path):
                                 try:
