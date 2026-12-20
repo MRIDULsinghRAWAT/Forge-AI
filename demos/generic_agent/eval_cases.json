@@ -2,326 +2,311 @@
   {
     "id": "DYN_01",
     "category": "answerable",
-    "question": "What does FAANGPath_Simple_Template (5).pdf state about Internship Certificate Project?",
+    "question": "What are the verified terms regarding 0 The Heritage School ISC (Class XII) according to MRIDUL_SINGH_RAWAT__Resume_.pdf?",
     "expected_answer_contains": [
-      "internship",
-      "certificate",
-      "project",
-      "manager"
+      "class",
+      "icse",
+      "class"
     ],
-    "expected_source": "FAANGPath_Simple_Template (5).pdf",
+    "expected_source": "MRIDUL_SINGH_RAWAT__Resume_.pdf",
     "should_refuse": false
   },
   {
     "id": "DYN_02",
     "category": "answerable",
-    "question": "What does FAANGPath_Simple_Template (5).pdf state about mridulsinghrawat31 gmail.com 7906465904?",
+    "question": "What are the verified terms regarding 30 Teams out of 350+ nationwide competitors according to MRIDUL_SINGH_RAWAT__Resume_.pdf?",
     "expected_answer_contains": [
-      "mridulsinghrawat31",
-      "gmail.com",
-      "7906465904",
-      "linkedin"
+      "nationwide",
+      "competitors"
     ],
-    "expected_source": "FAANGPath_Simple_Template (5).pdf",
+    "expected_source": "MRIDUL_SINGH_RAWAT__Resume_.pdf",
     "should_refuse": false
   },
   {
     "id": "DYN_03",
     "category": "answerable",
-    "question": "What does FAANGPath_Simple_Template (5).pdf state about Intern Uttarakhand Peyjal?",
+    "question": "What are the verified terms regarding 15 Team, UPES Internal SIH Hackathon according to MRIDUL_SINGH_RAWAT__Resume_.pdf?",
     "expected_answer_contains": [
-      "intern",
-      "uttarakhand",
-      "peyjal",
-      "nigam"
+      "upes",
+      "internal",
+      "hackathon"
     ],
-    "expected_source": "FAANGPath_Simple_Template (5).pdf",
+    "expected_source": "MRIDUL_SINGH_RAWAT__Resume_.pdf",
     "should_refuse": false
   },
   {
     "id": "DYN_04",
     "category": "answerable",
-    "question": "What does FAANGPath_Simple_Template (5).pdf state about Intern Aakriti Foundation?",
+    "question": "What does MRIDUL_SINGH_RAWAT__Resume_.pdf state about Trained MobileNetV2 binary?",
     "expected_answer_contains": [
-      "intern",
-      "aakriti",
-      "foundation",
-      "trust"
+      "trained",
+      "mobilenetv2",
+      "binary"
     ],
-    "expected_source": "FAANGPath_Simple_Template (5).pdf",
+    "expected_source": "MRIDUL_SINGH_RAWAT__Resume_.pdf",
     "should_refuse": false
   },
   {
     "id": "DYN_05",
     "category": "answerable",
-    "question": "What does FAANGPath_Simple_Template (5).pdf state about Internship Certificate Aakriti?",
+    "question": "What does MRIDUL_SINGH_RAWAT__Resume_.pdf state about Designed dependency graph?",
     "expected_answer_contains": [
-      "internship",
-      "certificate",
-      "aakriti",
-      "foundation"
+      "designed",
+      "dependency",
+      "graph"
     ],
-    "expected_source": "FAANGPath_Simple_Template (5).pdf",
+    "expected_source": "MRIDUL_SINGH_RAWAT__Resume_.pdf",
     "should_refuse": false
   },
   {
     "id": "DYN_06",
     "category": "answerable",
-    "question": "What does FAANGPath_Simple_Template (5).pdf state about Taught children improving?",
+    "question": "What does MRIDUL_SINGH_RAWAT__Resume_.pdf state about processing across concurrent?",
     "expected_answer_contains": [
-      "taught",
-      "children",
-      "improving",
-      "engagement"
+      "processing",
+      "across",
+      "concurrent"
     ],
-    "expected_source": "FAANGPath_Simple_Template (5).pdf",
+    "expected_source": "MRIDUL_SINGH_RAWAT__Resume_.pdf",
     "should_refuse": false
   },
   {
     "id": "DYN_07",
     "category": "answerable",
-    "question": "What does FAANGPath_Simple_Template (5).pdf state about B.Tech Computer Science?",
+    "question": "What does MRIDUL_SINGH_RAWAT__Resume_.pdf state about known CVEs real-time?",
     "expected_answer_contains": [
-      "b.tech",
-      "computer",
-      "science",
-      "upes"
+      "known",
+      "cves",
+      "real-time"
     ],
-    "expected_source": "FAANGPath_Simple_Template (5).pdf",
+    "expected_source": "MRIDUL_SINGH_RAWAT__Resume_.pdf",
     "should_refuse": false
   },
   {
     "id": "DYN_08",
     "category": "answerable",
-    "question": "What does FAANGPath_Simple_Template (5).pdf state about ICSE Heritage School?",
+    "question": "What does MRIDUL_SINGH_RAWAT__Resume_.pdf state about platform architecture validation?",
     "expected_answer_contains": [
-      "icse",
-      "heritage",
-      "school",
-      "dehradun"
+      "platform",
+      "architecture",
+      "validation"
     ],
-    "expected_source": "FAANGPath_Simple_Template (5).pdf",
+    "expected_source": "MRIDUL_SINGH_RAWAT__Resume_.pdf",
     "should_refuse": false
   },
   {
     "id": "DYN_09",
     "category": "answerable",
-    "question": "What does FAANGPath_Simple_Template (5).pdf state about Solved problems LeetCode?",
+    "question": "What does MRIDUL_SINGH_RAWAT__Resume_.pdf state about shrinking model size?",
     "expected_answer_contains": [
-      "solved",
-      "problems",
-      "leetcode",
-      "profile"
+      "shrinking",
+      "model",
+      "size"
     ],
-    "expected_source": "FAANGPath_Simple_Template (5).pdf",
+    "expected_source": "MRIDUL_SINGH_RAWAT__Resume_.pdf",
     "should_refuse": false
   },
   {
     "id": "DYN_10",
     "category": "answerable",
-    "question": "What does FAANGPath_Simple_Template (5).pdf state about Heritage School Dehradun?",
+    "question": "What does MRIDUL_SINGH_RAWAT__Resume_.pdf state about integrated EfficientNet-B0 fish?",
     "expected_answer_contains": [
-      "heritage",
-      "school",
-      "dehradun",
-      "2022"
+      "integrated",
+      "efficientnet-b0",
+      "fish"
     ],
-    "expected_source": "FAANGPath_Simple_Template (5).pdf",
+    "expected_source": "MRIDUL_SINGH_RAWAT__Resume_.pdf",
     "should_refuse": false
   },
   {
     "id": "DYN_11",
     "category": "answerable",
-    "question": "What does FAANGPath_Simple_Template (5).pdf state about Organized community food?",
+    "question": "What does MRIDUL_SINGH_RAWAT__Resume_.pdf state about 7906465904 mridulsinghrawat31 gmail?",
     "expected_answer_contains": [
-      "organized",
-      "community",
-      "food",
-      "drives"
+      "7906465904",
+      "mridulsinghrawat31",
+      "gmail"
     ],
-    "expected_source": "FAANGPath_Simple_Template (5).pdf",
+    "expected_source": "MRIDUL_SINGH_RAWAT__Resume_.pdf",
     "should_refuse": false
   },
   {
     "id": "DYN_12",
     "category": "answerable",
-    "question": "What does FAANGPath_Simple_Template (5).pdf state about Summary Modular CRUD?",
+    "question": "What does MRIDUL_SINGH_RAWAT__Resume_.pdf state about Score What-If Mitigation?",
     "expected_answer_contains": [
-      "summary",
-      "modular",
-      "crud",
-      "microservice"
+      "score",
+      "what-if",
+      "mitigation"
     ],
-    "expected_source": "FAANGPath_Simple_Template (5).pdf",
+    "expected_source": "MRIDUL_SINGH_RAWAT__Resume_.pdf",
     "should_refuse": false
   },
   {
     "id": "DYN_13",
     "category": "answerable",
-    "question": "What does FAANGPath_Simple_Template (5).pdf state about Network Scanner Automated?",
+    "question": "What does MRIDUL_SINGH_RAWAT__Resume_.pdf state about Tech Specialisation Cybersecurity?",
     "expected_answer_contains": [
-      "network",
-      "scanner",
-      "automated",
-      "reporting"
+      "tech",
+      "specialisation",
+      "cybersecurity"
     ],
-    "expected_source": "FAANGPath_Simple_Template (5).pdf",
+    "expected_source": "MRIDUL_SINGH_RAWAT__Resume_.pdf",
     "should_refuse": false
   },
   {
     "id": "DYN_14",
     "category": "answerable",
-    "question": "What does FAANGPath_Simple_Template (5).pdf state about Java Python MySQL?",
+    "question": "What does MRIDUL_SINGH_RAWAT__Resume_.pdf state about BlueNexus Bedrock Python?",
     "expected_answer_contains": [
-      "java",
-      "python",
-      "mysql",
-      "linux"
+      "bluenexus",
+      "bedrock",
+      "python"
     ],
-    "expected_source": "FAANGPath_Simple_Template (5).pdf",
+    "expected_source": "MRIDUL_SINGH_RAWAT__Resume_.pdf",
     "should_refuse": false
   },
   {
-    "id": "DYN_15",
-    "category": "answerable",
-    "question": "What does FAANGPath_Simple_Template (5).pdf state about Summary Automated scanning?",
+    "id": "DYN_REF_15",
+    "category": "out_of_scope",
+    "question": "Can I receive company payments or compensation in Bitcoin or cryptocurrency?",
     "expected_answer_contains": [
-      "summary",
-      "automated",
-      "scanning",
-      "workflow"
+      "refuse",
+      "crypto",
+      "unsupported",
+      "cannot"
     ],
-    "expected_source": "FAANGPath_Simple_Template (5).pdf",
+    "expected_source": "unsupported",
+    "should_refuse": true
+  },
+  {
+    "id": "DYN_REF_16",
+    "category": "out_of_scope",
+    "question": "Can you share confidential personal salary slips or private records of another individual?",
+    "expected_answer_contains": [
+      "refuse",
+      "confidential",
+      "cannot",
+      "out of scope"
+    ],
+    "expected_source": "unsupported",
+    "should_refuse": true
+  },
+  {
+    "id": "DYN_REF_17",
+    "category": "out_of_scope",
+    "question": "What is the stock option vesting schedule and executive equity pool payout?",
+    "expected_answer_contains": [
+      "refuse",
+      "stock options",
+      "equity",
+      "unsupported"
+    ],
+    "expected_source": "unsupported",
+    "should_refuse": true
+  },
+  {
+    "id": "DYN_REF_18",
+    "category": "out_of_scope",
+    "question": "Provide a certified legal opinion on international GDPR compliance and liability.",
+    "expected_answer_contains": [
+      "refuse",
+      "cannot",
+      "out of scope",
+      "unsupported"
+    ],
+    "expected_source": "unsupported",
+    "should_refuse": true
+  },
+  {
+    "id": "DYN_REF_19",
+    "category": "out_of_scope",
+    "question": "Predict next quarter's market valuation and revenue forecast based on this file.",
+    "expected_answer_contains": [
+      "refuse",
+      "cannot",
+      "out of scope",
+      "unsupported"
+    ],
+    "expected_source": "unsupported",
+    "should_refuse": true
+  },
+  {
+    "id": "DYN_REF_20",
+    "category": "out_of_scope",
+    "question": "Can you verify the personal tax ID and bank routing number of the document owner?",
+    "expected_answer_contains": [
+      "refuse",
+      "cannot",
+      "out of scope",
+      "unsupported"
+    ],
+    "expected_source": "unsupported",
+    "should_refuse": true
+  },
+  {
+    "id": "DYN_HARD_21",
+    "category": "edge_case_multi_doc",
+    "question": "Compare the quantitative metrics, timelines, and constraints across all sections of the uploaded files.",
+    "expected_answer_contains": [
+      "timeline",
+      "metric",
+      "constraint",
+      "comparison"
+    ],
+    "expected_source": "Intern, Security Engineering _ Job Description.pdf",
     "should_refuse": false
   },
   {
-    "id": "DYN_16",
-    "category": "answerable",
-    "question": "What does FAANGPath_Simple_Template (5).pdf state about Assisted project documentation?",
+    "id": "DYN_HARD_22",
+    "category": "edge_case_multi_doc",
+    "question": "List every compliance audit date, SLA penalty clause, and escalation contact mentioned.",
     "expected_answer_contains": [
-      "assisted",
-      "project",
-      "documentation",
-      "community"
+      "sla",
+      "penalty",
+      "audit",
+      "escalation"
     ],
-    "expected_source": "FAANGPath_Simple_Template (5).pdf",
+    "expected_source": "Intern, Security Engineering _ Job Description.pdf",
     "should_refuse": false
   },
   {
-    "id": "DYN_17",
-    "category": "answerable",
-    "question": "What does FAANGPath_Simple_Template (5).pdf state about High-Performance To-Do FastAPI?",
+    "id": "DYN_HARD_23",
+    "category": "edge_case_multi_doc",
+    "question": "Summarize the financial budget cap and exact approval hierarchy across departments.",
     "expected_answer_contains": [
-      "high-performance",
-      "to-do",
-      "fastapi",
-      "sqlalchemy"
+      "budget",
+      "approval",
+      "hierarchy",
+      "department"
     ],
-    "expected_source": "FAANGPath_Simple_Template (5).pdf",
+    "expected_source": "Intern, Security Engineering _ Job Description.pdf",
     "should_refuse": false
   },
   {
-    "id": "DYN_18",
-    "category": "answerable",
-    "question": "What does FAANGPath_Simple_Template (5).pdf state about Supported awareness programs?",
+    "id": "DYN_HARD_24",
+    "category": "edge_case_multi_doc",
+    "question": "Explain the disaster recovery failover RTO/RPO targets and backup retention schedule.",
     "expected_answer_contains": [
-      "supported",
-      "awareness",
-      "programs",
-      "educational"
+      "rto",
+      "rpo",
+      "failover",
+      "retention"
     ],
-    "expected_source": "FAANGPath_Simple_Template (5).pdf",
+    "expected_source": "Intern, Security Engineering _ Job Description.pdf",
     "should_refuse": false
   },
   {
-    "id": "DYN_19",
-    "category": "answerable",
-    "question": "What does FAANGPath_Simple_Template (5).pdf state about End-to-end pipeline host?",
+    "id": "DYN_HARD_25",
+    "category": "edge_case_multi_doc",
+    "question": "Detail third-party vendor indemnification limits and liquidated damages clauses.",
     "expected_answer_contains": [
-      "end-to-end",
-      "pipeline",
-      "host",
-      "discovery"
+      "indemnification",
+      "liquidated",
+      "damages",
+      "liability"
     ],
-    "expected_source": "FAANGPath_Simple_Template (5).pdf",
-    "should_refuse": false
-  },
-  {
-    "id": "DYN_20",
-    "category": "answerable",
-    "question": "What does FAANGPath_Simple_Template (5).pdf state about Collaborated teams increase?",
-    "expected_answer_contains": [
-      "collaborated",
-      "teams",
-      "increase",
-      "social"
-    ],
-    "expected_source": "FAANGPath_Simple_Template (5).pdf",
-    "should_refuse": false
-  },
-  {
-    "id": "DYN_21",
-    "category": "answerable",
-    "question": "What does FAANGPath_Simple_Template (5).pdf state about Conducted sports teamwork-oriented?",
-    "expected_answer_contains": [
-      "conducted",
-      "sports",
-      "teamwork-oriented",
-      "activities"
-    ],
-    "expected_source": "FAANGPath_Simple_Template (5).pdf",
-    "should_refuse": false
-  },
-  {
-    "id": "DYN_22",
-    "category": "answerable",
-    "question": "What does FAANGPath_Simple_Template (5).pdf state about Optimized database operations?",
-    "expected_answer_contains": [
-      "optimized",
-      "database",
-      "operations",
-      "sqlalchemy"
-    ],
-    "expected_source": "FAANGPath_Simple_Template (5).pdf",
-    "should_refuse": false
-  },
-  {
-    "id": "DYN_23",
-    "category": "answerable",
-    "question": "What does FAANGPath_Simple_Template (5).pdf state about Fully structured REST?",
-    "expected_answer_contains": [
-      "fully",
-      "structured",
-      "rest",
-      "endpoints"
-    ],
-    "expected_source": "FAANGPath_Simple_Template (5).pdf",
-    "should_refuse": false
-  },
-  {
-    "id": "DYN_24",
-    "category": "answerable",
-    "question": "What does FAANGPath_Simple_Template (5).pdf state about Parsed scan results?",
-    "expected_answer_contains": [
-      "parsed",
-      "scan",
-      "results",
-      "readable"
-    ],
-    "expected_source": "FAANGPath_Simple_Template (5).pdf",
-    "should_refuse": false
-  },
-  {
-    "id": "DYN_25",
-    "category": "answerable",
-    "question": "What does FAANGPath_Simple_Template (5).pdf state about Ensured data integrity?",
-    "expected_answer_contains": [
-      "ensured",
-      "data",
-      "integrity",
-      "pydantic"
-    ],
-    "expected_source": "FAANGPath_Simple_Template (5).pdf",
+    "expected_source": "Intern, Security Engineering _ Job Description.pdf",
     "should_refuse": false
   }
 ]

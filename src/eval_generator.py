@@ -10,11 +10,24 @@ class EvalGenerator:
     2. Out-of-scope questions that MUST be refused
     3. Edge cases (ambiguous phrasing, multi-hop answers spanning two documents)
     """
-    def __init__(self):
-        pass
+    def __init__(self, prompt_path: str = "prompts/eval_generation_prompt.txt"):
+        self.prompt_path = prompt_path
+        self.generation_prompt = ""
+        try:
+            with open(prompt_path, "r", encoding="utf-8") as f:
+                self.generation_prompt = f.read()
+        except Exception:
+            pass
 
     def generate_evaluation_set(self, agent_type: str, documents: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         test_cases = []
+
+        # Primary path (Core Requirement 4): Always auto-generate from the actual documents themselves
+        if documents and any(d.get("content", "").strip() for d in documents):
+            dynamic_cases = self._extract_dynamic_test_cases(documents, min_cases=20)
+            for idx, ec in enumerate(dynamic_cases, start=1):
+                ec["id"] = f"{agent_type.upper()}_{idx:02d}"
+            return dynamic_cases
 
         if agent_type == "hr":
             # 1. Answerable Questions (Grounding + key facts)

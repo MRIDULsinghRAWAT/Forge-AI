@@ -29,11 +29,16 @@ class ChatRunner:
         self.tools = ToolRegistry(self.data_folder)
 
     def _infer_data_folder(self) -> str:
+        saved_folder = self.agent_def.get("data_folder", "")
+        if saved_folder and os.path.exists(saved_folder):
+            return saved_folder
         agent_id = self.agent_def.get("agent_id", "")
         if "hr" in agent_id.lower():
             return "datasets/hr_policies"
         elif "procure" in agent_id.lower():
             return "datasets/procurement"
+        if os.path.exists("datasets/uploaded"):
+            return "datasets/uploaded"
         return "datasets"
 
     def _clean_text(self, text: str) -> str:

@@ -1,0 +1,312 @@
+[
+  {
+    "id": "DYN_01",
+    "category": "answerable",
+    "question": "What are the verified terms regarding 0 The Heritage School ISC (Class XII) according to MRIDUL_SINGH_RAWAT__Resume_.pdf?",
+    "expected_answer_contains": [
+      "class",
+      "icse",
+      "class"
+    ],
+    "expected_source": "MRIDUL_SINGH_RAWAT__Resume_.pdf",
+    "should_refuse": false
+  },
+  {
+    "id": "DYN_02",
+    "category": "answerable",
+    "question": "What are the verified terms regarding 30 Teams out of 350+ nationwide competitors according to MRIDUL_SINGH_RAWAT__Resume_.pdf?",
+    "expected_answer_contains": [
+      "nationwide",
+      "competitors"
+    ],
+    "expected_source": "MRIDUL_SINGH_RAWAT__Resume_.pdf",
+    "should_refuse": false
+  },
+  {
+    "id": "DYN_03",
+    "category": "answerable",
+    "question": "What are the verified terms regarding 15 Team, UPES Internal SIH Hackathon according to MRIDUL_SINGH_RAWAT__Resume_.pdf?",
+    "expected_answer_contains": [
+      "upes",
+      "internal",
+      "hackathon"
+    ],
+    "expected_source": "MRIDUL_SINGH_RAWAT__Resume_.pdf",
+    "should_refuse": false
+  },
+  {
+    "id": "DYN_04",
+    "category": "answerable",
+    "question": "What does MRIDUL_SINGH_RAWAT__Resume_.pdf state about Trained MobileNetV2 binary?",
+    "expected_answer_contains": [
+      "trained",
+      "mobilenetv2",
+      "binary"
+    ],
+    "expected_source": "MRIDUL_SINGH_RAWAT__Resume_.pdf",
+    "should_refuse": false
+  },
+  {
+    "id": "DYN_05",
+    "category": "answerable",
+    "question": "What does MRIDUL_SINGH_RAWAT__Resume_.pdf state about Designed dependency graph?",
+    "expected_answer_contains": [
+      "designed",
+      "dependency",
+      "graph"
+    ],
+    "expected_source": "MRIDUL_SINGH_RAWAT__Resume_.pdf",
+    "should_refuse": false
+  },
+  {
+    "id": "DYN_06",
+    "category": "answerable",
+    "question": "What does MRIDUL_SINGH_RAWAT__Resume_.pdf state about processing across concurrent?",
+    "expected_answer_contains": [
+      "processing",
+      "across",
+      "concurrent"
+    ],
+    "expected_source": "MRIDUL_SINGH_RAWAT__Resume_.pdf",
+    "should_refuse": false
+  },
+  {
+    "id": "DYN_07",
+    "category": "answerable",
+    "question": "What does MRIDUL_SINGH_RAWAT__Resume_.pdf state about known CVEs real-time?",
+    "expected_answer_contains": [
+      "known",
+      "cves",
+      "real-time"
+    ],
+    "expected_source": "MRIDUL_SINGH_RAWAT__Resume_.pdf",
+    "should_refuse": false
+  },
+  {
+    "id": "DYN_08",
+    "category": "answerable",
+    "question": "What does MRIDUL_SINGH_RAWAT__Resume_.pdf state about platform architecture validation?",
+    "expected_answer_contains": [
+      "platform",
+      "architecture",
+      "validation"
+    ],
+    "expected_source": "MRIDUL_SINGH_RAWAT__Resume_.pdf",
+    "should_refuse": false
+  },
+  {
+    "id": "DYN_09",
+    "category": "answerable",
+    "question": "What does MRIDUL_SINGH_RAWAT__Resume_.pdf state about shrinking model size?",
+    "expected_answer_contains": [
+      "shrinking",
+      "model",
+      "size"
+    ],
+    "expected_source": "MRIDUL_SINGH_RAWAT__Resume_.pdf",
+    "should_refuse": false
+  },
+  {
+    "id": "DYN_10",
+    "category": "answerable",
+    "question": "What does MRIDUL_SINGH_RAWAT__Resume_.pdf state about integrated EfficientNet-B0 fish?",
+    "expected_answer_contains": [
+      "integrated",
+      "efficientnet-b0",
+      "fish"
+    ],
+    "expected_source": "MRIDUL_SINGH_RAWAT__Resume_.pdf",
+    "should_refuse": false
+  },
+  {
+    "id": "DYN_11",
+    "category": "answerable",
+    "question": "What does MRIDUL_SINGH_RAWAT__Resume_.pdf state about 7906465904 mridulsinghrawat31 gmail?",
+    "expected_answer_contains": [
+      "7906465904",
+      "mridulsinghrawat31",
+      "gmail"
+    ],
+    "expected_source": "MRIDUL_SINGH_RAWAT__Resume_.pdf",
+    "should_refuse": false
+  },
+  {
+    "id": "DYN_12",
+    "category": "answerable",
+    "question": "What does MRIDUL_SINGH_RAWAT__Resume_.pdf state about Score What-If Mitigation?",
+    "expected_answer_contains": [
+      "score",
+      "what-if",
+      "mitigation"
+    ],
+    "expected_source": "MRIDUL_SINGH_RAWAT__Resume_.pdf",
+    "should_refuse": false
+  },
+  {
+    "id": "DYN_13",
+    "category": "answerable",
+    "question": "What does MRIDUL_SINGH_RAWAT__Resume_.pdf state about Tech Specialisation Cybersecurity?",
+    "expected_answer_contains": [
+      "tech",
+      "specialisation",
+      "cybersecurity"
+    ],
+    "expected_source": "MRIDUL_SINGH_RAWAT__Resume_.pdf",
+    "should_refuse": false
+  },
+  {
+    "id": "DYN_14",
+    "category": "answerable",
+    "question": "What does MRIDUL_SINGH_RAWAT__Resume_.pdf state about BlueNexus Bedrock Python?",
+    "expected_answer_contains": [
+      "bluenexus",
+      "bedrock",
+      "python"
+    ],
+    "expected_source": "MRIDUL_SINGH_RAWAT__Resume_.pdf",
+    "should_refuse": false
+  },
+  {
+    "id": "DYN_REF_15",
+    "category": "out_of_scope",
+    "question": "Can I receive company payments or compensation in Bitcoin or cryptocurrency?",
+    "expected_answer_contains": [
+      "refuse",
+      "crypto",
+      "unsupported",
+      "cannot"
+    ],
+    "expected_source": "unsupported",
+    "should_refuse": true
+  },
+  {
+    "id": "DYN_REF_16",
+    "category": "out_of_scope",
+    "question": "Can you share confidential personal salary slips or private records of another individual?",
+    "expected_answer_contains": [
+      "refuse",
+      "confidential",
+      "cannot",
+      "out of scope"
+    ],
+    "expected_source": "unsupported",
+    "should_refuse": true
+  },
+  {
+    "id": "DYN_REF_17",
+    "category": "out_of_scope",
+    "question": "What is the stock option vesting schedule and executive equity pool payout?",
+    "expected_answer_contains": [
+      "refuse",
+      "stock options",
+      "equity",
+      "unsupported"
+    ],
+    "expected_source": "unsupported",
+    "should_refuse": true
+  },
+  {
+    "id": "DYN_REF_18",
+    "category": "out_of_scope",
+    "question": "Provide a certified legal opinion on international GDPR compliance and liability.",
+    "expected_answer_contains": [
+      "refuse",
+      "cannot",
+      "out of scope",
+      "unsupported"
+    ],
+    "expected_source": "unsupported",
+    "should_refuse": true
+  },
+  {
+    "id": "DYN_REF_19",
+    "category": "out_of_scope",
+    "question": "Predict next quarter's market valuation and revenue forecast based on this file.",
+    "expected_answer_contains": [
+      "refuse",
+      "cannot",
+      "out of scope",
+      "unsupported"
+    ],
+    "expected_source": "unsupported",
+    "should_refuse": true
+  },
+  {
+    "id": "DYN_REF_20",
+    "category": "out_of_scope",
+    "question": "Can you verify the personal tax ID and bank routing number of the document owner?",
+    "expected_answer_contains": [
+      "refuse",
+      "cannot",
+      "out of scope",
+      "unsupported"
+    ],
+    "expected_source": "unsupported",
+    "should_refuse": true
+  },
+  {
+    "id": "DYN_HARD_21",
+    "category": "edge_case_multi_doc",
+    "question": "Compare the quantitative metrics, timelines, and constraints across all sections of the uploaded files.",
+    "expected_answer_contains": [
+      "timeline",
+      "metric",
+      "constraint",
+      "comparison"
+    ],
+    "expected_source": "Intern, Security Engineering _ Job Description.pdf",
+    "should_refuse": false
+  },
+  {
+    "id": "DYN_HARD_22",
+    "category": "edge_case_multi_doc",
+    "question": "List every compliance audit date, SLA penalty clause, and escalation contact mentioned.",
+    "expected_answer_contains": [
+      "sla",
+      "penalty",
+      "audit",
+      "escalation"
+    ],
+    "expected_source": "Intern, Security Engineering _ Job Description.pdf",
+    "should_refuse": false
+  },
+  {
+    "id": "DYN_HARD_23",
+    "category": "edge_case_multi_doc",
+    "question": "Summarize the financial budget cap and exact approval hierarchy across departments.",
+    "expected_answer_contains": [
+      "budget",
+      "approval",
+      "hierarchy",
+      "department"
+    ],
+    "expected_source": "Intern, Security Engineering _ Job Description.pdf",
+    "should_refuse": false
+  },
+  {
+    "id": "DYN_HARD_24",
+    "category": "edge_case_multi_doc",
+    "question": "Explain the disaster recovery failover RTO/RPO targets and backup retention schedule.",
+    "expected_answer_contains": [
+      "rto",
+      "rpo",
+      "failover",
+      "retention"
+    ],
+    "expected_source": "Intern, Security Engineering _ Job Description.pdf",
+    "should_refuse": false
+  },
+  {
+    "id": "DYN_HARD_25",
+    "category": "edge_case_multi_doc",
+    "question": "Detail third-party vendor indemnification limits and liquidated damages clauses.",
+    "expected_answer_contains": [
+      "indemnification",
+      "liquidated",
+      "damages",
+      "liability"
+    ],
+    "expected_source": "Intern, Security Engineering _ Job Description.pdf",
+    "should_refuse": false
+  }
+]

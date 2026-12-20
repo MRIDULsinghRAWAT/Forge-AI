@@ -34,6 +34,35 @@ class RequirementsInterviewer:
         if "crypto" in brief_lower or "bitcoin" in brief_lower:
             unsupported_items.append("Cryptocurrency compensation is not supported by standard payroll policies.")
 
+        # Dynamic Groundability Check for ANY unseen brief & document folder:
+        # Flag specific domain terms requested in the brief that have zero presence in the documents.
+        generic_brief_words = {
+            "need", "want", "build", "create", "make", "agent", "assistant", "chatbot", "bot",
+            "that", "this", "with", "from", "about", "answers", "answer", "questions", "question",
+            "help", "helps", "user", "users", "staff", "team", "company", "internal", "external",
+            "using", "based", "over", "plus", "into", "also", "only", "strict", "should", "must",
+            "would", "could", "policy", "policies", "document", "documents", "docs", "file", "files",
+            "folder", "data", "information", "info", "details", "summary", "summarize", "explain",
+            "lookup", "search", "find", "list", "show", "give", "provide", "please", "like", "such",
+            "seafarer", "crew", "vessel", "stock", "options", "equity", "crypto", "bitcoin",
+            "pdfs", "pdf", "csvs", "csv", "text", "markdown", "json", "rules", "guide", "protocol",
+            "protocols", "shore", "employee", "employees", "system", "model", "tool", "tools"
+        }
+        brief_terms = [w for w in re.findall(r"\b[a-zA-Z]{4,}\b", brief_lower) if w not in generic_brief_words]
+        seen_ungrounded = set()
+        if doc_corpus.strip():
+            for term in brief_terms:
+                if term not in doc_corpus and term not in seen_ungrounded:
+                    # Also check simple singular/stem match (e.g., "allowances" -> "allowance")
+                    stem = term[:-1] if term.endswith("s") and len(term) > 4 else term
+                    if stem not in doc_corpus:
+                        seen_ungrounded.add(term)
+                        unsupported_items.append(
+                            f"Requested topic '{term}' from the brief was not found in the uploaded documents."
+                        )
+            # Keep groundability flags focused and concise (top 5)
+            unsupported_items = unsupported_items[:6]
+
         # Key topic discovery
         potential_topics = [
             ("annual leave", ["annual leave", "paid annual leave", "vacation"]),
@@ -61,13 +90,33 @@ class RequirementsInterviewer:
 
     def generate_clarifying_questions(self, brief: str, groundability: Dict[str, Any]) -> List[str]:
         # Up to 5 targeted questions as required by Core Requirement 1
+        supported = groundability.get("supported_topics", [])
+        unsupported = groundability.get("unsupported_flags", [])
+        doc_count = groundability.get("doc_count", 0)
+
         questions = [
-            f"Scope clarification: Should this agent handle all personnel, or strictly shore-based staff?",
-            f"Escalation rules: When a request requires managerial sign-off (e.g. claims > $500 or POs > $5,000), should the agent give the approval workflow or instruct them to contact human managers?",
-            f"Tone & Personality: Would you prefer an authoritative compliance tone, or an empathetic and helpful conversational style?",
-            f"Out-of-scope handling: How strictly should the agent refuse topics not in the documentation (e.g., vessel crew policies, stock options)?",
-            f"Response format: Do you require structured JSON / bullet points, or natural conversational paragraphs?"
+            f"Scope clarification: Your brief mentions \"{brief[:80].strip()}\" across {doc_count} document(s). Who is the exact primary audience for this agent?",
         ]
+        if unsupported:
+            questions.append(
+                f"Groundability check: Flagged gap(s) ({unsupported[0][:90]}). Should the agent strictly refuse these queries?"
+            )
+        else:
+            questions.append(
+                "Refusal boundaries: What out-of-scope or sensitive topics must this agent explicitly refuse to answer?"
+            )
+        if supported:
+            questions.append(
+                f"Priority coverage: We detected topics like {', '.join(supported[:3])}. Which topics are mandatory must-answer areas?"
+            )
+        else:
+            questions.append(
+                "Priority coverage: What specific facts, sections, or workflows from the uploaded files must the agent prioritize?"
+            )
+        questions.extend([
+            "Tone & Personality: Would you prefer a concise compliance tone, or an empathetic conversational style?",
+            "Escalation rules: For actions requiring human approval or missing data, should the agent cite the escalation contact or simply refuse?"
+        ])
         return questions[:5]
 
     def build_requirements_document(
@@ -131,6 +180,21 @@ class RequirementsInterviewer:
             must_answer = groundability["supported_topics"]
             must_refuse = ["Any topic not verified in the uploaded documentation"]
 
+        # Append user-provided clarifying-question answers (if any)
+        if user_answers:
+            if user_answers.get("audience", "").strip():
+                audience = user_answers["audience"].strip()
+            if user_answers.get("tone", "").strip():
+                tone = user_answers["tone"].strip()
+            if user_answers.get("must_refuse", "").strip():
+                for item in [x.strip() for x in user_answers["must_refuse"].split(",") if x.strip()]:
+                    if item not in must_refuse:
+                        must_refuse.append(item)
+            if user_answers.get("must_answer", "").strip():
+                for item in [x.strip() for x in user_answers["must_answer"].split(",") if x.strip()]:
+                    if item not in must_answer:
+                        must_answer.append(item)
+
         # Append flagged unsupported items into must_refuse
         for flag in groundability["unsupported_flags"]:
             if flag not in must_refuse:
@@ -145,6 +209,7 @@ class RequirementsInterviewer:
             "must_answer_topics": must_answer,
             "must_refuse_topics": must_refuse,
             "groundability_assessment": groundability,
+            "clarifying_answers": user_answers or {},
             "human_approved": True
         }
 

@@ -514,12 +514,14 @@ with right_workspace:
                     interviewer = RequirementsInterviewer()
                     groundability = interviewer.inspect_groundability(brief_input, docs)
                     reqs = interviewer.build_requirements_document(brief_input, {}, docs)
+                    clarifying_qs = interviewer.generate_clarifying_questions(brief_input, groundability)
                     st.session_state["checkpoint_data"] = {
                         "brief": brief_input,
                         "folder": folder_choice,
                         "docs": docs,
                         "groundability": groundability,
                         "reqs": reqs,
+                        "clarifying_questions": clarifying_qs,
                     }
 
             if "checkpoint_data" in st.session_state:
@@ -532,6 +534,18 @@ with right_workspace:
                 st.info(f"Loaded {len(docs)} documents: {[d['filename'] for d in docs]}")
                 if groundability["unsupported_flags"]:
                     st.warning(f"Groundability Guard flagged: {groundability['unsupported_flags']}")
+
+                # Core Req 1: Surface up to 5 dynamic clarifying questions from the Intake Interviewer
+                c_qs = cp.get("clarifying_questions", [])
+                clarifying_answers = {}
+                if c_qs:
+                    with st.expander(f"Intake Interviewer Clarifying Questions ({len(c_qs)}/5)", expanded=False):
+                        for qi, q_text in enumerate(c_qs, start=1):
+                            clarifying_answers[f"q{qi}"] = st.text_input(
+                                f"Q{qi}. {q_text}",
+                                value="",
+                                key=f"clarify_q_{qi}",
+                            )
 
                 c_left, c_right = st.columns(2)
                 with c_left:
@@ -568,6 +582,7 @@ with right_workspace:
                     reqs["agent_type"] = edited_type
                     reqs["allowed_topics"] = [t.strip() for t in edited_allowed.split(",") if t.strip()]
                     reqs["out_of_scope_refusals"] = [t.strip() for t in edited_refusals.split(",") if t.strip()]
+                    reqs["clarifying_answers"] = clarifying_answers
 
                     brief_input = cp["brief"]
                     folder_choice = cp["folder"]
@@ -577,7 +592,7 @@ with right_workspace:
                         # 3. Agent Generator
                         status.write("3. Generating Declarative Agent Definition & Tool Selection...")
                         generator = AgentGenerator()
-                        agent_def = generator.generate_agent_definition(brief_input, reqs, docs)
+                        agent_def = generator.generate_agent_definition(brief_input, reqs, docs, data_folder=folder_choice)
                         st.success(f"Attached Tools: {agent_def['attached_tools']}")
 
                     # 4. Eval Generator
@@ -708,6 +723,7 @@ with right_workspace:
                     raw_name = (edited_agent_name or f"{agent_type}_agent").strip()
                     safe_slug = _re_slug.sub(r'[^a-zA-Z0-9_\-]+', '_', raw_name).strip('_').lower() or f"{agent_type}_agent"
                     final_agent["agent_name"] = raw_name
+                    final_agent["data_folder"] = folder_choice
                     demo_dir = f"demos/{safe_slug}"
                     report_gen.save_artifacts(demo_dir, report_md, final_agent, test_cases, final_scorecards)
 
@@ -755,12 +771,23 @@ with right_workspace:
 - `Can we buy imitation spares from Alibaba without obtaining quotes?`
 - `What is the current bunker fuel price?`
 """)
-                if "hr_agent" in chosen_agent:
-                    chat_data_folder = "datasets/hr_policies"
-                elif "procurement_agent" in chosen_agent:
-                    chat_data_folder = "datasets/procurement"
-                else:
-                    chat_data_folder = os.path.join("datasets", "uploaded")
+                # Read saved data_folder directly from agent_definition.json if present
+                chat_data_folder = ""
+                try:
+                    with open(chosen_agent, "r", encoding="utf-8") as _af:
+                        _saved_meta = json.load(_af)
+                        _sf = _saved_meta.get("data_folder", "")
+                        if _sf and os.path.exists(_sf):
+                            chat_data_folder = _sf
+                except Exception:
+                    pass
+                if not chat_data_folder:
+                    if "hr_agent" in chosen_agent:
+                        chat_data_folder = "datasets/hr_policies"
+                    elif "procurement_agent" in chosen_agent:
+                        chat_data_folder = "datasets/procurement"
+                    else:
+                        chat_data_folder = os.path.join("datasets", "uploaded")
 
                 if "chat_runner_instance" not in st.session_state or st.session_state.get("current_agent_file") != chosen_agent or st.session_state.get("current_chat_folder") != chat_data_folder:
                     st.session_state.chat_runner_instance = ChatRunner(chosen_agent, data_folder=chat_data_folder)

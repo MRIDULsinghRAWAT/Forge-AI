@@ -79,7 +79,8 @@ Structure your answers clearly using concise paragraphs or bullet points. Includ
         self,
         brief: str,
         requirements: Dict[str, Any],
-        documents: List[Dict[str, Any]]
+        documents: List[Dict[str, Any]],
+        data_folder: str = ""
     ) -> Dict[str, Any]:
         tools = self.select_tools(brief, requirements, documents)
         system_prompt = self.generate_system_prompt(requirements, tools)
@@ -107,8 +108,9 @@ Structure your answers clearly using concise paragraphs or bullet points. Includ
         }
 
         agent_def = {
-            "agent_id": f"agent_{requirements.get('agent_type', 'custom')}_{hash(brief) % 10000}",
+            "agent_id": f"agent_{requirements.get('agent_type', 'custom')}_{abs(hash(brief)) % 10000}",
             "brief": brief,
+            "data_folder": data_folder or getattr(self.tool_registry, "data_folder", ""),
             "requirements": requirements,
             "system_prompt": system_prompt,
             "retrieval_config": retrieval_config,
