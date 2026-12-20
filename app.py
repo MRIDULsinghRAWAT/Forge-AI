@@ -449,6 +449,15 @@ div.stDownloadButton > button:hover {
 st.markdown("""
 <div class="hero-headline">ForgeAI helps you build the agents<br><em>teams stop worrying about.</em></div>
 <div class="hero-sub">Autonomous agent builder that interviews, drafts, auto-evaluates, and optimizes AI agents under strict groundability constraints.</div>
+<div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px; font-family:'JetBrains Mono', monospace; font-size:11px; color:#a1a1aa;">
+    <span style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); padding:4px 10px; border-radius:999px;">Core 1-9: Complete</span>
+    <span style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); padding:4px 10px; border-radius:999px;">Intake + Groundability Guard</span>
+    <span style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); padding:4px 10px; border-radius:999px;">25 Auto-Gen Evals</span>
+    <span style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); padding:4px 10px; border-radius:999px;">Prompt Tournament</span>
+    <span style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); padding:4px 10px; border-radius:999px;">Critic-Optimizer (max 3x)</span>
+    <span style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); padding:4px 10px; border-radius:999px;">Budget Enforcement</span>
+    <span style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); padding:4px 10px; border-radius:999px;">Human Checkpoint</span>
+</div>
 """.replace("__BG_CSS__", _bg_css), unsafe_allow_html=True)
 
 if "active_view" not in st.session_state:
@@ -458,10 +467,10 @@ left_rail, right_workspace = st.columns([0.34, 0.66], gap="large")
 
 with left_rail:
     nav_options = [
-        "**Build New Agent**\n\nEnter a brief, review requirements at the Human Checkpoint, and auto-optimize.",
-        "**Interactive Chat**\n\nTest your generated agent with grounded RAG responses and strict refusals.",
-        "**Evaluation Reports**\n\nInspect 20+ auto-generated test cases, accuracy metrics, and audit logs.",
-        "**Saved Agents**\n\nBrowse all generated agents, view saved paths, download configs, or manage.",
+        "**1. Build New Agent**\n\nIntake interviewer, Groundability Guard, Human Checkpoint, Prompt Tournament & Optimizer.",
+        "**2. Interactive Chat**\n\nGeneric ChatRunner loading any saved agent with RAG citations & strict refusals.",
+        "**3. Evaluation Reports**\n\nInspect 20-25 auto-generated test cases, iteration logs, and honest failure analysis.",
+        "**4. Saved Agents & Artifacts**\n\nBrowse every generated agent, inspect paths, download JSON/evals, or delete.",
     ]
     selected_nav = st.radio(
         "Navigation",
@@ -472,19 +481,58 @@ with left_rail:
     )
     st.session_state["active_view"] = nav_options.index(selected_nav)
 
+    import glob as _glob_rail
+    _saved_count = len(_glob_rail.glob("demos/**/agent_definition.json", recursive=True))
+    _prompt_count = len(_glob_rail.glob("prompts/*.txt"))
+    st.markdown(
+        f"""
+        <div style="margin-top:16px; padding:14px 16px; background:rgba(17,17,17,0.82); border:1px solid #262626; border-radius:12px; font-family:'Inter', sans-serif; font-size:12px; color:#a1a1aa; line-height:1.7;">
+            <div style="color:#ffffff; font-weight:600; font-size:11px; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:6px;">Factory Status</div>
+            <div>Saved Agents: <strong style="color:#fff;">{_saved_count}</strong></div>
+            <div>Committed Prompts: <strong style="color:#fff;">{_prompt_count}</strong> (<code>prompts/</code>)</div>
+            <div>Tool Registry: <strong style="color:#fff;">4 tools</strong> (calc, csv, date, weather)</div>
+            <div>Eval Mode: <strong style="color:#fff;">20-25 dynamic cases</strong></div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
 with right_workspace:
-    with st.container(height=580, border=True):
+    with st.container(height=640, border=True):
         if st.session_state["active_view"] == 0:
             st.header("Step 1: Requester Brief & Knowledge Base")
+            st.caption("Quick presets for reviewers — click any button to pre-fill a test brief:")
+            p1, p2, p3 = st.columns(3)
+            with p1:
+                if st.button("Preset: HR Policy", use_container_width=True):
+                    st.session_state["brief_text_val"] = "I need an HR assistant that answers employee leave and salary policy questions for shore staff."
+                    st.session_state["preset_folder"] = "datasets/hr_policies"
+            with p2:
+                if st.button("Preset: Procurement", use_container_width=True):
+                    st.session_state["brief_text_val"] = "I need a ship-spares procurement assistant over a catalogue CSV plus supplier and purchasing protocol PDFs."
+                    st.session_state["preset_folder"] = "datasets/procurement"
+            with p3:
+                if st.button("Preset: Groundability Test", use_container_width=True):
+                    st.session_state["brief_text_val"] = "I need an HR assistant that covers shore leave, pension plans, drone delivery, and seafarer vessel allowances."
+                    st.session_state["preset_folder"] = "datasets/hr_policies"
+
+            if "brief_text_val" not in st.session_state:
+                st.session_state["brief_text_val"] = "I need an HR assistant that answers employee leave and salary policy questions for shore staff."
+            folder_opts = ["datasets/hr_policies", "datasets/procurement", "Upload Files (Drag & Drop)", "Custom Folder"]
+            default_folder_idx = 0
+            if st.session_state.get("preset_folder") in folder_opts:
+                default_folder_idx = folder_opts.index(st.session_state["preset_folder"])
+
             col1, col2 = st.columns([2, 1])
     
             with col1:
-                default_brief = "I need an HR assistant that answers employee leave and salary policy questions for shore staff."
-                brief_input = st.text_area("Requester Brief:", value=default_brief, height=100)
+                brief_input = st.text_area("Requester Brief:", value=st.session_state["brief_text_val"], height=100)
+                st.session_state["brief_text_val"] = brief_input
             with col2:
                 folder_choice = st.selectbox(
                     "Document Dataset Folder:",
-                    ["datasets/hr_policies", "datasets/procurement", "Upload Files (Drag & Drop)", "Custom Folder"],
+                    folder_opts,
+                    index=default_folder_idx,
                 )
                 if folder_choice == "Custom Folder":
                     folder_choice = st.text_input("Enter custom folder path:", "datasets/hr_policies")
@@ -539,7 +587,7 @@ with right_workspace:
                 c_qs = cp.get("clarifying_questions", [])
                 clarifying_answers = {}
                 if c_qs:
-                    with st.expander(f"Intake Interviewer Clarifying Questions ({len(c_qs)}/5)", expanded=False):
+                    with st.expander(f"Intake Interviewer Clarifying Questions ({len(c_qs)}/5) — Core #1", expanded=True):
                         for qi, q_text in enumerate(c_qs, start=1):
                             clarifying_answers[f"q{qi}"] = st.text_input(
                                 f"Q{qi}. {q_text}",
@@ -731,11 +779,20 @@ with right_workspace:
 
                     st.balloons()
                     st.subheader("Agent Generation Summary")
+                    m1, m2, m3, m4 = st.columns(4)
+                    m1.metric("Final Accuracy", f"{final_scorecards['accuracy_percent']}%")
+                    m2.metric("Passed / Total", f"{final_scorecards['passed_tests']}/{final_scorecards['total_tests']}")
+                    m3.metric("Avg Score", final_scorecards.get("average_score", 0))
+                    m4.metric("Tools Attached", len(final_agent.get("attached_tools", [])))
                     st.write(f"**Agent Name:** `{raw_name}` | **Agent ID:** `{final_agent['agent_id']}` (Version {final_agent['version']})")
-                    st.success(f"**Saved Location:** `{demo_dir}/agent_definition.json` & `{demo_dir}/performance_report.md`")
-                    st.write(f"**Final Accuracy:** `{final_scorecards['accuracy_percent']}%` ({final_scorecards['passed_tests']}/{final_scorecards['total_tests']} tests passed)")
-                    st.download_button("Download Agent Definition (JSON)", json.dumps(final_agent, indent=2), "agent_definition.json")
-                    st.download_button("Download Evaluation Report (Markdown)", report_md, "performance_report.md")
+                    st.success(f"**Saved Location:** `{demo_dir}/agent_definition.json`, `{demo_dir}/eval_cases.json`, `{demo_dir}/scorecard.json`, `{demo_dir}/performance_report.md`")
+                    d1, d2, d3 = st.columns(3)
+                    with d1:
+                        st.download_button("Download Agent JSON", json.dumps(final_agent, indent=2), "agent_definition.json", use_container_width=True)
+                    with d2:
+                        st.download_button("Download Report (MD)", report_md, "performance_report.md", use_container_width=True)
+                    with d3:
+                        st.download_button("Download Eval Cases", json.dumps(test_cases, indent=2), "eval_cases.json", use_container_width=True)
 
         elif st.session_state["active_view"] == 1:
             st.header("Interactive Agent Chat Runner")
@@ -773,6 +830,7 @@ with right_workspace:
 """)
                 # Read saved data_folder directly from agent_definition.json if present
                 chat_data_folder = ""
+                _saved_meta = {}
                 try:
                     with open(chosen_agent, "r", encoding="utf-8") as _af:
                         _saved_meta = json.load(_af)
@@ -788,6 +846,17 @@ with right_workspace:
                         chat_data_folder = "datasets/procurement"
                     else:
                         chat_data_folder = os.path.join("datasets", "uploaded")
+
+                # Compact metadata bar so reviewers see exact loaded agent, tools, data_folder & CLI command
+                _meta_tools = _saved_meta.get("attached_tools", [])
+                _meta_name = _saved_meta.get("agent_name") or os.path.basename(os.path.dirname(chosen_agent))
+                info_c, clr_c = st.columns([0.82, 0.18])
+                with info_c:
+                    st.caption(f"**Agent:** `{_meta_name}` | **Data:** `{chat_data_folder}` | **Tools:** `{_meta_tools}`  \n**CLI:** `python chat_runner.py --agent {chosen_agent.replace(chr(92), '/')} --data {chat_data_folder.replace(chr(92), '/')}`")
+                with clr_c:
+                    if st.button("Clear Chat", use_container_width=True):
+                        st.session_state.chat_history = []
+                        st.rerun()
 
                 if "chat_runner_instance" not in st.session_state or st.session_state.get("current_agent_file") != chosen_agent or st.session_state.get("current_chat_folder") != chat_data_folder:
                     st.session_state.chat_runner_instance = ChatRunner(chosen_agent, data_folder=chat_data_folder)
@@ -839,7 +908,13 @@ with right_workspace:
                     except Exception:
                         pass
                 with open(selected_rep, "r", encoding="utf-8") as f:
-                    st.markdown(f.read())
+                    _rep_content = f.read()
+                st.download_button(
+                    "Download This Evaluation Report (Markdown)",
+                    _rep_content,
+                    file_name=f"{os.path.basename(os.path.dirname(selected_rep))}_performance_report.md",
+                )
+                st.markdown(_rep_content)
 
         elif st.session_state["active_view"] == 3:
             st.header("Saved Agents Registry")
@@ -883,7 +958,8 @@ with right_workspace:
                             st.markdown(f"### {display_name}")
                             st.write(f"**Agent ID:** `{agent_id}` | **Version:** `{version}` | **Accuracy:** `{acc_text}`")
                             st.write(f"**Scope:** {scope}")
-                            st.write(f"**Tools:** `{tools_list}` | **Saved Path:** `{agent_dir.replace(chr(92), '/')}/`")
+                            st.write(f"**Tools:** `{tools_list}` | **Data Folder:** `{adata.get('data_folder', 'inferred')}`")
+                            st.write(f"**Saved Path:** `{agent_dir.replace(chr(92), '/')}/`")
                         with c_actions:
                             st.download_button(
                                 "Download JSON",
@@ -892,6 +968,20 @@ with right_workspace:
                                 key=f"dl_saved_{idx}",
                                 use_container_width=True,
                             )
+                            _ec_path = os.path.join(agent_dir, "eval_cases.json")
+                            if os.path.exists(_ec_path):
+                                try:
+                                    with open(_ec_path, "r", encoding="utf-8") as _ecf:
+                                        _ec_raw = _ecf.read()
+                                    st.download_button(
+                                        "Eval Cases",
+                                        _ec_raw,
+                                        file_name=f"{folder_label}_eval_cases.json",
+                                        key=f"dl_ec_{idx}",
+                                        use_container_width=True,
+                                    )
+                                except Exception:
+                                    pass
                             if st.button("Delete Agent", key=f"del_saved_{idx}", use_container_width=True):
                                 try:
                                     shutil.rmtree(agent_dir)
