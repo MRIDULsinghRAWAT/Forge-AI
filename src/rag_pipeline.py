@@ -87,7 +87,12 @@ class RAGPipeline:
 
         scores = []
         for idx, c_vec in enumerate(self.chunk_vectors):
+            content_raw = self.chunks[idx].get("content", "")
+            # Down-rank dot-leader Table of Contents chunks so real policy content surfaces first
+            is_toc = content_raw.count("....") >= 3 or content_raw.count(". . .") >= 3
             dot_product = sum(c_vec.get(token, 0.0) * val for token, val in q_vec.items())
+            if is_toc:
+                dot_product *= 0.1
             scores.append((dot_product, idx))
 
         scores.sort(key=lambda x: x[0], reverse=True)
