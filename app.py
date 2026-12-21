@@ -788,22 +788,24 @@ with right_workspace:
 
                     st.balloons()
                     st.subheader("Agent Generation Summary")
-                    m1, m2, m3, m4 = st.columns(4)
+                    m1, m2 = st.columns(2)
                     m1.metric("Final Accuracy", f"{final_scorecards['accuracy_percent']}%")
                     m2.metric("Passed / Total", f"{final_scorecards['passed_tests']}/{final_scorecards['total_tests']}")
+                    m3, m4 = st.columns(2)
                     m3.metric("Avg Score", final_scorecards.get("average_score", 0))
                     m4.metric("Tools Attached", len(final_agent.get("attached_tools", [])))
                     st.write(f"**Agent Name:** `{raw_name}` | **Agent ID:** `{final_agent['agent_id']}` (Version {final_agent['version']})")
                     st.success(f"**Saved Location:** `{demo_dir}/agent_definition.json`, `{demo_dir}/eval_cases.json`, `{demo_dir}/scorecard.json`, `{demo_dir}/performance_report.md`")
-                    d1, d2, d3, d4 = st.columns(4)
+                    d1, d2 = st.columns(2)
                     with d1:
-                        st.download_button("Agent JSON", json.dumps(final_agent, indent=2), "agent_definition.json", use_container_width=True)
+                        st.download_button("Download Agent JSON", json.dumps(final_agent, indent=2), "agent_definition.json", use_container_width=True)
                     with d2:
-                        st.download_button("Report (PDF)", report_gen.generate_pdf_bytes(report_md), f"{safe_slug}_performance_report.pdf", mime="application/pdf", use_container_width=True)
+                        st.download_button("Download Report (PDF)", report_gen.generate_pdf_bytes(report_md), f"{safe_slug}_performance_report.pdf", mime="application/pdf", use_container_width=True)
+                    d3, d4 = st.columns(2)
                     with d3:
-                        st.download_button("Report (MD)", report_md, f"{safe_slug}_performance_report.md", use_container_width=True)
+                        st.download_button("Download Report (MD)", report_md, f"{safe_slug}_performance_report.md", use_container_width=True)
                     with d4:
-                        st.download_button("Eval Cases", json.dumps(test_cases, indent=2), "eval_cases.json", use_container_width=True)
+                        st.download_button("Download Eval Cases", json.dumps(test_cases, indent=2), "eval_cases.json", use_container_width=True)
 
         elif st.session_state["active_view"] == 1:
             st.header("Interactive Agent Chat Runner")
