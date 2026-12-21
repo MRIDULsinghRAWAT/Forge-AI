@@ -91,14 +91,18 @@ class ChatRunner:
                 if res.get("results"):
                     tool_results.append(f"Catalog Match: {json.dumps(res['results'][0])}")
 
-        # 3. Retrieve grounding chunks
+        # 3. Retrieve grounding chunks (use at least 6 chunks so large handbooks don't crowd out policy PDFs)
         retrieval_config = self.agent_def.get("retrieval_config", {})
-        top_k = retrieval_config.get("top_k", 5)
+        top_k = max(6, retrieval_config.get("top_k", 6))
         raw_retrieved = self.rag.retrieve(user_query, top_k=top_k)
         similarity_threshold = retrieval_config.get("similarity_threshold", 0.0)
         retrieved = [c for c in raw_retrieved if c.get("score", 0.0) >= similarity_threshold]
         if not retrieved:
             retrieved = raw_retrieved if raw_retrieved else self.chunks[:top_k]
+        # Prefer actual content chunks over dot-leader Table of Contents chunks
+        non_toc = [c for c in retrieved if c.get("content", "").count("....") < 5 and "table of contents" not in c.get("content", "").lower()[:120]]
+        if non_toc:
+            retrieved = non_toc
         citations = list(set(c["source"] for c in retrieved))
 
         # 4. Build query keyword set

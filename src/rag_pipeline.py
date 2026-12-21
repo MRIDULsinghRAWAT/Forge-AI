@@ -14,8 +14,19 @@ class RAGPipeline:
         self.chunk_vectors = []
         self._build_index()
 
+    _STOP_WORDS = {
+        "the", "and", "for", "are", "but", "not", "you", "all", "can", "had", "her",
+        "was", "one", "our", "out", "day", "get", "has", "him", "his", "how", "its",
+        "may", "new", "now", "old", "see", "two", "who", "did", "let", "put", "say",
+        "she", "too", "use", "what", "when", "where", "which", "with", "this", "that",
+        "these", "those", "from", "have", "were", "been", "they", "their", "there",
+        "about", "would", "could", "should", "into", "over", "more", "than", "also",
+        "such", "only", "will", "does", "provide", "list", "show", "tell", "give",
+    }
+
     def _tokenize(self, text: str) -> List[str]:
-        return re.findall(r'\b[a-zA-Z0-9_\-]{2,}\b', text.lower())
+        tokens = re.findall(r'\b[a-zA-Z0-9_\-]{2,}\b', text.lower())
+        return [t for t in tokens if t not in self._STOP_WORDS]
 
     def _build_index(self):
         doc_count = len(self.chunks)
