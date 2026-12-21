@@ -605,7 +605,7 @@ with right_workspace:
                     default_name = f"{cur_type}_agent"
                     edited_agent_name = st.text_input("Agent Name (used for saving & chat):", value=default_name)
                     edited_scope = st.text_input("Agent Scope:", value=reqs.get("scope", ""))
-                    edited_audience = st.text_input("Target Audience:", value=reqs.get("target_audience", "Internal Staff"))
+                    edited_audience = st.text_input("Target Audience:", value=reqs.get("audience") or reqs.get("target_audience", "Internal Staff"))
                     domain_opts = ["hr", "procurement", "generic"]
                     edited_type = st.selectbox(
                         "Agent Domain Type:",
@@ -615,11 +615,11 @@ with right_workspace:
                 with c_right:
                     edited_allowed = st.text_input(
                         "Allowed Topics (comma-separated):",
-                        value=", ".join(reqs.get("allowed_topics", [])),
+                        value=", ".join(reqs.get("must_answer_topics") or reqs.get("allowed_topics", [])),
                     )
                     edited_refusals = st.text_input(
                         "Out-of-Scope / Refusal Topics (comma-separated):",
-                        value=", ".join(reqs.get("out_of_scope_refusals", [])),
+                        value=", ".join(reqs.get("must_refuse_topics") or reqs.get("out_of_scope_refusals", [])),
                     )
                     b1, b2 = st.columns(2)
                     with b1:
@@ -630,10 +630,15 @@ with right_workspace:
                 if st.button("2. Approve Requirements & Build Agent", type="primary"):
                     # Apply human-edited requirements
                     reqs["scope"] = edited_scope.strip()
+                    reqs["audience"] = edited_audience.strip()
                     reqs["target_audience"] = edited_audience.strip()
                     reqs["agent_type"] = edited_type
-                    reqs["allowed_topics"] = [t.strip() for t in edited_allowed.split(",") if t.strip()]
-                    reqs["out_of_scope_refusals"] = [t.strip() for t in edited_refusals.split(",") if t.strip()]
+                    _allowed_list = [t.strip() for t in edited_allowed.split(",") if t.strip()]
+                    _refusal_list = [t.strip() for t in edited_refusals.split(",") if t.strip()]
+                    reqs["must_answer_topics"] = _allowed_list
+                    reqs["allowed_topics"] = _allowed_list
+                    reqs["must_refuse_topics"] = _refusal_list
+                    reqs["out_of_scope_refusals"] = _refusal_list
                     reqs["clarifying_answers"] = clarifying_answers
 
                     brief_input = cp["brief"]
